@@ -1,0 +1,540 @@
+<title>A2 Chemistry Companion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab-notebook app — fixed chapter rail on the left, reading column on the right; rail becomes a drawer on phones. */
+:root{
+  --bg:#F3F6F5; --surface:#FFFFFF; --sunk:#E9EFED; --ink:#14201D; --muted:#5A6A66; --line:#D5DFDC;
+  --accent:#2F4BDB; --accent-ink:#FFFFFF; --accent-soft:#E4E9FD;
+  --phys:#2F4BDB; --inorg:#B05A1E; --org:#1E8456; --anal:#7B3FC4; --prac:#4E5D6B;
+  --got:#1E8456; --shaky:#B7791F; --miss:#C0392B;
+  --got-soft:#E2F3EA; --shaky-soft:#FBF0DC; --miss-soft:#FBE4E1;
+  --trap:#C2185B; --trap-soft:#FCE7EF; --lens:#0E7C86; --lens-soft:#E1F4F5; --key-soft:#EEF1FB;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --rail:288px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1315; --surface:#161E21; --sunk:#1C262A; --ink:#E4ECEA; --muted:#93A39F; --line:#29363B;
+  --accent:#8A9DFF; --accent-ink:#0E1315; --accent-soft:#232C52;
+  --phys:#8A9DFF; --inorg:#E39A62; --org:#5CC98F; --anal:#B98BF0; --prac:#A3B1BE;
+  --got:#5CC98F; --shaky:#E2B24E; --miss:#F07A6C;
+  --got-soft:#16302A; --shaky-soft:#33291A; --miss-soft:#3A1F1D;
+  --trap:#F27BA8; --trap-soft:#3A1C29; --lens:#5BC8D1; --lens-soft:#152F33; --key-soft:#1E2540;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1315; --surface:#161E21; --sunk:#1C262A; --ink:#E4ECEA; --muted:#93A39F; --line:#29363B;
+  --accent:#8A9DFF; --accent-ink:#0E1315; --accent-soft:#232C52;
+  --phys:#8A9DFF; --inorg:#E39A62; --org:#5CC98F; --anal:#B98BF0; --prac:#A3B1BE;
+  --got:#5CC98F; --shaky:#E2B24E; --miss:#F07A6C;
+  --got-soft:#16302A; --shaky-soft:#33291A; --miss-soft:#3A1F1D;
+  --trap:#F27BA8; --trap-soft:#3A1C29; --lens:#5BC8D1; --lens-soft:#152F33; --key-soft:#1E2540;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+sub,sup{font-size:.72em;line-height:0}
+.app{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100%}
+/* rail */
+.rail{position:sticky;top:env(safe-area-inset-top,0px);height:calc(100vh - env(safe-area-inset-top,0px));overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding-block:20px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
+.brand b{font-family:var(--f-display);font-size:21px;letter-spacing:-.01em;line-height:1.15}
+.brand span{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.navgroup{display:flex;flex-direction:column;gap:2px}
+.navlabel{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px 4px}
+.navitem{display:grid;grid-template-columns:30px minmax(0,1fr) 34px;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3}
+.navitem:hover{background:var(--sunk)}
+.navitem[aria-current="page"]{background:var(--accent-soft);font-weight:600}
+.navitem .num{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right}
+.navitem .pc{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.tools{display:flex;flex-direction:column;gap:2px}
+/* main */
+main{min-width:0;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.topbar{display:none}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h3{font-size:16px;margin:14px 0 4px;font-weight:600}
+.lede{color:var(--muted);font-size:16.5px;max-width:65ch;margin:0}
+.chip{font-family:var(--f-mono);font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-top:6px}
+.tab{appearance:none;border:0;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+/* notes */
+.note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.note>h2{font-size:19px}
+.note p{margin:6px 0;max-width:72ch}
+.note ul,.note ol{margin:6px 0;padding-left:22px}
+.note li{margin:3px 0}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--sunk);font-size:13px}
+td{font-variant-numeric:tabular-nums}
+.eq{font-family:var(--f-mono);font-size:14px;background:var(--sunk);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:nowrap;margin:6px 0}
+.call{border-radius:10px;padding:12px 14px;margin:8px 0;font-size:14.5px}
+.call b.t{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.call.lens{background:var(--lens-soft)} .call.lens b.t{color:var(--lens)}
+.call.trap{background:var(--trap-soft)} .call.trap b.t{color:var(--trap)}
+.call.key{background:var(--key-soft)} .call.key b.t{color:var(--accent)}
+.call p{margin:4px 0}
+.steps{counter-reset:s;list-style:none;padding-left:0!important}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:8px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--f-mono);font-size:12px;display:grid;place-items:center;font-weight:500}
+figure{margin:10px 0;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+svg text{fill:var(--ink);font-family:var(--f-mono)}
+/* practice */
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fbtn{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prob{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--line)}
+.prob[data-st="got"]{border-left-color:var(--got)} .prob[data-st="shaky"]{border-left-color:var(--shaky)} .prob[data-st="miss"]{border-left-color:var(--miss)}
+.phead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pid{font-family:var(--f-mono);font-size:12.5px;font-weight:500}
+.marks{margin-left:auto;font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.diff{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:1px}
+.pq p{margin:6px 0} .pq ol,.pq ul{margin:6px 0;padding-left:22px}
+.pactions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--sunk);border-radius:8px;padding:7px 12px;font-size:13.5px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hint{background:var(--shaky-soft);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.hint b{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--shaky);margin-right:6px}
+.sol{background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.sol .mk{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);font-weight:500}
+.sol p{margin:6px 0} .sol ol,.sol ul{margin:6px 0;padding-left:22px}
+.rate{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.rbtn{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 11px;font-size:13px;cursor:pointer}
+.rbtn[data-k="got"][aria-pressed="true"]{background:var(--got-soft);border-color:var(--got);color:var(--got)}
+.rbtn[data-k="shaky"][aria-pressed="true"]{background:var(--shaky-soft);border-color:var(--shaky);color:var(--shaky)}
+.rbtn[data-k="miss"][aria-pressed="true"]{background:var(--miss-soft);border-color:var(--miss);color:var(--miss)}
+/* home */
+.target{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tcell{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tcell .v{font-family:var(--f-display);font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.tcell .l{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.ccard:hover{border-color:var(--muted)}
+.ccard .t{font-weight:600;line-height:1.3}
+.ccard .m{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.bar{height:6px;border-radius:99px;background:var(--sunk);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.path{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.path li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;font-size:14.5px}
+.path li b{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:500;padding-top:2px}
+/* reaction map */
+.mapbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font:inherit;color:var(--ink)}
+.maptbl td.rc{cursor:pointer}
+.hide .rc span{filter:blur(6px);user-select:none}
+.hide .rc.show span{filter:none}
+.mono{font-family:var(--f-mono);font-size:12.5px}
+.prob.exam .ptitle{font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.25;margin:0}
+.stem{background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.stem p{margin:5px 0}
+.part{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.part .pl{display:grid;grid-template-columns:52px minmax(0,1fr) 38px;gap:8px;align-items:start}
+.part .lab{font-family:var(--f-mono);font-size:13px;font-weight:500;padding-top:1px}
+.part .pm{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-align:right;padding-top:1px}
+.part .pq p{margin:0 0 6px}
+.part .pa{display:flex;flex-wrap:wrap;gap:6px;padding-left:60px}
+.part .hint,.part .sol{margin-left:60px}
+.btn.sm{padding:4px 10px;font-size:12.5px}
+.secthead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.secthead p{margin:0;color:var(--muted);font-size:14px}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.wcard .wt{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.wcard .ww{font-weight:600;font-size:16px;line-height:1.35}
+.wcard .wrow{font-size:14.5px}
+.wcard .wrow b{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:6px;font-weight:500}
+.wcard .wno{font-size:14px;background:var(--miss-soft);border-radius:8px;padding:6px 10px}
+.wcard .wno b{color:var(--miss)}
+.wtest .ww{cursor:pointer}
+.wtest .ww span{filter:blur(7px);user-select:none}
+.wtest .wcard.show .ww span{filter:none}
+@media (max-width:600px){.part .pl{grid-template-columns:44px minmax(0,1fr) 34px}.part .pa,.part .hint,.part .sol{padding-left:0;margin-left:0}}
+.combo{position:relative;flex:1 1 260px;min-width:0}
+.combo .search{width:100%}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);list-style:none;margin:0;padding:4px;max-height:360px;overflow-y:auto}
+.sugg li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 10px;border-radius:8px;cursor:pointer;align-items:center}
+.sugg li[aria-selected="true"],.sugg li:hover{background:var(--accent-soft)}
+.sugg .st{font-weight:600;font-size:14.5px;min-width:0}
+.sugg .sm{grid-column:1/2;font-size:12.5px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sugg .sl{grid-row:1/3;grid-column:2;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.sugg .none{display:block;color:var(--muted);font-size:13.5px;cursor:default}
+mark{background:var(--shaky-soft);color:inherit;border-radius:3px;padding:0 1px}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;scroll-margin-top:80px;transition:box-shadow .3s}
+.dcard.flash{box-shadow:0 0 0 3px var(--accent)}
+.dcard .dh{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.dcard .dn{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.dcard .dt{font-weight:600;font-size:16.5px;line-height:1.3}
+.dcard .lv{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line)}
+.dcard .lv.A2{color:var(--trap);border-color:var(--trap)}
+.dcard .dd{font-size:14.5px;line-height:1.6}
+.dcard .dnote{font-size:13.5px;background:var(--key-soft);border-radius:8px;padding:7px 10px}
+.drecall .dd{cursor:pointer}
+.drecall .dd>span{filter:blur(6px);user-select:none}
+.drecall .dcard.show .dd>span{filter:none}
+.wtbl{font-size:13.5px}
+.wtbl th{position:sticky;top:0}
+.wtbl td{padding:6px 8px;line-height:1.45}
+.wtbl .wc{width:28px;text-align:center}
+.wtbl .wu{width:30%;color:var(--muted)}
+.wtbl .ww{font-weight:500}
+.wtbl .wn{width:26%;font-size:12.5px;color:var(--miss)}
+.wtbl tr.wr{cursor:pointer}
+.wtbl tr.wr:hover td{background:var(--sunk)}
+.wtbl tr.wy td{border-top:0;font-size:13px;color:var(--muted);padding-top:0;background:var(--surface)}
+.wtest .ww span{filter:blur(6px);user-select:none}
+.wtest tr.show .ww span{filter:none}
+@media (max-width:700px){.wtbl thead{display:none}.wtbl tr.wr{display:grid;grid-template-columns:28px minmax(0,1fr);padding:8px 0;border-bottom:1px solid var(--line)}.wtbl tr.wr td{border:0;padding:2px 6px;width:auto}.wtbl tr.wr .wc{grid-row:1/4}.wtbl tr.wy{display:block}.wtbl tr.wy[hidden]{display:none}.wtbl tr.wy td{display:block;padding:4px 6px 10px 34px}}
+.prob>*,.part>*,.stem,.sol,.hint,.pq{min-width:0;max-width:100%}
+.phead .chip{white-space:normal;max-width:100%;min-width:0}
+.pq,.stem,.sol,.hint{overflow-wrap:anywhere}
+.empty{color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:20px;text-align:center}
+.foot{font-size:12.5px;color:var(--muted)}
+.scrim{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);height:100%;z-index:40;transform:translateX(-102%);transition:transform .2s ease;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+  .rail.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+  .topbar b{font-family:var(--f-display);font-size:17px}
+  .tabs{top:calc(env(safe-area-inset-top,0px) + 53px)}
+  main{padding-top:18px}
+  .target{grid-template-columns:minmax(0,1fr)}
+  .scrim.on{display:block;position:fixed;inset:0;z-index:35}
+}
+@media (prefers-reduced-motion:reduce){.rail{transition:none}}
+</style>
+
+<div class="topbar"><button class="btn" id="menuBtn" aria-label="Open chapter list">Chapters</button><b>A2 Chemistry</b></div>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+  <nav class="rail" id="rail" aria-label="Chapters"></nav>
+  <main><div class="col" id="view"></div></main>
+</div>
+
+<!--DATA-->
+
+<script>
+(function(){
+const D = window.A2;
+const GROUPS = [["Physical","phys"],["Inorganic","inorg"],["Organic","org"],["Analysis","anal"],["Practical","prac"]];
+const SKILLS = {recall:"Recall",calc:"Calculation",explain:"Explain",mech:"Mechanism",synth:"Synthesis",data:"Data & spectra",apply:"Apply / deduce",plan:"Planning",eval:"Evaluation"};
+const KEY="a2chem-v1";
+let S={st:{},hints:{}};
+try{const r=localStorage.getItem(KEY); if(r) S=Object.assign(S,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const chById=id=>D.chapters.find(c=>c.id===id);
+const gcls=g=>(GROUPS.find(x=>x[0]===g)||["","prac"])[1];
+D.exams=D.exams||{}; D.synoptic=D.synoptic||[]; D.wording=D.wording||[];
+D.exams_flat=[];
+const SYN={id:"syn",book:"Mix",title:"Synoptic questions",group:"Synoptic"};
+function exOf(c){return (D.exams[c.id]||[]).map(q=>Object.assign({ch:c,kind:"exam"},q));}
+function allItems(c){return exOf(c).concat(c.problems.map(p=>Object.assign({ch:c},p)));}
+function allProbs(){const a=[];D.chapters.forEach(c=>allItems(c).forEach(p=>a.push(p)));D.synoptic.forEach(q=>a.push(Object.assign({ch:SYN,kind:"exam"},q)));return a;}
+function qMarks(p){return p.parts?p.parts.reduce((s,x)=>s+x.m,0):p.marks;}
+function statsList(list){const n=list.length;let g=0,s=0,m=0;list.forEach(p=>{const v=S.st[p.id];if(v==="got")g++;else if(v==="shaky")s++;else if(v==="miss")m++;});return{n,g,s,m};}
+function stats(c){return statsList(allItems(c));}
+function bar(st){const w=x=>st.n?(100*x/st.n).toFixed(1):0;return `<div class="bar" aria-hidden="true"><i style="width:${w(st.g)}%;background:var(--got)"></i><i style="width:${w(st.s)}%;background:var(--shaky)"></i><i style="width:${w(st.m)}%;background:var(--miss)"></i></div>`;}
+
+function rail(active){
+  let h=`<a class="brand" href="#home"><b>A2 Chemistry Companion</b><span>9701 · Paper 4 &amp; 5 · 2027</span></a>`;
+  h+=`<div class="tools"><a class="navitem" href="#home" ${active==="home"?'aria-current="page"':""}><span class="num">⌂</span><span>Overview &amp; plan</span><span></span></a>
+  <a class="navitem" href="#map" ${active==="map"?'aria-current="page"':""}><span class="num">⇄</span><span>Reaction map</span><span></span></a>
+  <a class="navitem" href="#synoptic" ${active==="synoptic"?'aria-current="page"':""}><span class="num">∑</span><span>Synoptic questions</span><span class="pc">${statsList(D.synoptic).g}/${D.synoptic.length}</span></a>
+  <a class="navitem" href="#mixed" ${active==="mixed"?'aria-current="page"':""}><span class="num">⤮</span><span>Mixed practice</span><span></span></a>
+  <a class="navitem" href="#review" ${active==="review"?'aria-current="page"':""}><span class="num">↺</span><span>Review queue</span><span class="pc" id="rq"></span></a>
+  <a class="navitem" href="#definitions" ${active==="definitions"?'aria-current="page"':""}><span class="num">≡</span><span>Definitions</span><span class="pc">${(D.defs||[]).length}</span></a>
+  <a class="navitem" href="#wording" ${active==="wording"?'aria-current="page"':""}><span class="num">❝</span><span>Mark-scheme wording</span><span class="pc">${D.wording.length}</span></a></div>`;
+  GROUPS.forEach(([g,k])=>{
+    const cs=D.chapters.filter(c=>c.group===g); if(!cs.length) return;
+    h+=`<div class="navgroup"><div class="navlabel"><span class="dot" style="background:var(--${k})"></span> ${g}</div>`;
+    cs.forEach(c=>{const st=stats(c);h+=`<a class="navitem" href="#${c.id}" ${active===c.id?'aria-current="page"':""}><span class="num">${c.book}</span><span>${esc(c.title)}</span><span class="pc">${st.g}/${st.n}</span></a>`;});
+    h+=`</div>`;
+  });
+  h+=`<p class="foot">Progress is saved in this browser only.</p>`;
+  $("#rail").innerHTML=h;
+  const q=allProbs().filter(p=>S.st[p.id]==="shaky"||S.st[p.id]==="miss").length;
+  $("#rq").textContent=q||"";
+}
+
+function examCard(p,showCh){
+  const st=S.st[p.id]||"";
+  const tot=qMarks(p);
+  const chip=showCh?(p.ch.id==="syn"?`<a class="chip" href="#synoptic" style="text-decoration:none">Synoptic</a>`:`<a class="chip" href="#${p.ch.id}-practice" style="text-decoration:none">Ch ${p.ch.book} · ${esc(p.ch.title)}</a>`):"";
+  const tags=(p.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("");
+  const parts=p.parts.map((x,i)=>`<div class="part" data-i="${i}"><div class="pl"><span class="lab">${x.l}</span><div class="pq">${x.q}</div><span class="pm">[${x.m}]</span></div><div class="phints"></div><div class="pa">${x.h&&x.h.length?`<button class="btn sm" data-act="phint" data-i="${i}">Hint</button>`:""}<button class="btn sm" data-act="psol" data-i="${i}">Mark scheme</button></div><div class="sol" hidden>${x.a}</div></div>`).join("");
+  return `<article class="prob exam" data-pid="${p.id}" data-st="${st}">
+    <div class="phead"><span class="pid">${p.id}</span><span class="chip">Exam-style</span>${chip}${tags}<span class="diff" title="Difficulty">${"●".repeat(p.diff||2)}${"○".repeat(3-(p.diff||2))}</span><span class="marks">[${tot}]</span></div>
+    <h3 class="ptitle">${p.title}</h3>
+    ${p.stem?`<div class="stem">${p.stem}</div>`:""}
+    ${parts}
+    <div class="pactions"><button class="btn" data-act="allsol">Show all mark schemes</button></div>
+    <div class="rate">How did it go? <button class="rbtn" data-k="got" aria-pressed="${st==="got"}">Got it</button><button class="rbtn" data-k="shaky" aria-pressed="${st==="shaky"}">Shaky</button><button class="rbtn" data-k="miss" aria-pressed="${st==="miss"}">Missed</button></div>
+  </article>`;
+}
+function probCard(p,showCh){
+  if(p.parts) return examCard(p,showCh);
+  const st=S.st[p.id]||"";
+  const hs=p.hints||[];
+  return `<article class="prob" data-pid="${p.id}" data-st="${st}">
+    <div class="phead"><span class="pid">${p.id}</span><span class="chip">${SKILLS[p.skill]||p.skill}</span>${showCh?`<a class="chip" href="#${p.ch.id}" style="text-decoration:none">Ch ${p.ch.book} · ${esc(p.ch.title)}</a>`:""}<span class="diff" title="Difficulty">${"●".repeat(p.diff||1)}${"○".repeat(3-(p.diff||1))}</span><span class="marks">[${p.marks}]</span></div>
+    <div class="pq">${p.q}</div>
+    <div class="hints"></div>
+    <div class="pactions">${hs.length?`<button class="btn" data-act="hint">Hint 1 of ${hs.length}</button>`:""}<button class="btn primary" data-act="sol">Show worked answer</button></div>
+    <div class="sol" hidden>${p.sol}</div>
+    <div class="rate">How did it go? <button class="rbtn" data-k="got" aria-pressed="${st==="got"}">Got it</button><button class="rbtn" data-k="shaky" aria-pressed="${st==="shaky"}">Shaky</button><button class="rbtn" data-k="miss" aria-pressed="${st==="miss"}">Missed</button></div>
+  </article>`;
+}
+function wireProbs(root,list){
+  root.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    const card=b.closest(".prob"); if(!card) return;
+    const p=list.find(x=>x.id===card.dataset.pid); if(!p) return;
+    if(b.dataset.act==="phint"){
+      const part=b.closest(".part"); const x=p.parts[+b.dataset.i]; const box=$(".phints",part); const n=box.children.length;
+      if(n<x.h.length) box.insertAdjacentHTML("beforeend",`<div class="hint"><b>Hint ${n+1}</b>${x.h[n]}</div>`);
+      if(n+1>=x.h.length) b.remove(); else b.textContent=`Hint ${n+2}`;
+      return;
+    }
+    if(b.dataset.act==="psol"){const s=$(".sol",b.closest(".part"));s.hidden=!s.hidden;b.textContent=s.hidden?"Mark scheme":"Hide mark scheme";return;}
+    if(b.dataset.act==="allsol"){const open=b.textContent.startsWith("Show");card.querySelectorAll(".part .sol").forEach(s=>s.hidden=!open);card.querySelectorAll('[data-act="psol"]').forEach(x=>x.textContent=open?"Hide mark scheme":"Mark scheme");b.textContent=open?"Hide all mark schemes":"Show all mark schemes";return;}
+    if(b.dataset.act==="hint"){
+      const box=$(".hints",card); const n=box.children.length; const hs=p.hints;
+      if(n<hs.length){box.insertAdjacentHTML("beforeend",`<div class="hint"><b>Hint ${n+1}</b>${hs[n]}</div>`);}
+      if(n+1>=hs.length){b.remove();} else b.textContent=`Hint ${n+2} of ${hs.length}`;
+    } else if(b.dataset.act==="sol"){
+      const s=$(".sol",card); s.hidden=!s.hidden; b.textContent=s.hidden?"Show worked answer":"Hide worked answer";
+    } else if(b.dataset.k){
+      const k=b.dataset.k; if(S.st[p.id]===k) delete S.st[p.id]; else S.st[p.id]=k; save();
+      card.dataset.st=S.st[p.id]||"";
+      card.querySelectorAll(".rbtn").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.k===S.st[p.id])));
+      rail(currentRoute().r);
+    }
+  });
+}
+
+function viewHome(){
+  const all=allProbs(); const got=all.filter(p=>S.st[p.id]==="got").length;
+  const q=all.filter(p=>S.st[p.id]==="shaky"||S.st[p.id]==="miss").length;
+  let h=`<div class="eyebrow"><span>Cambridge 9701 · A Level · May/June 2027</span></div>
+  <h1>A2 chemistry, one chapter at a time</h1>
+  <p class="lede">Notes for every A2 chapter of the Ryan &amp; Norris coursebook (chapters 19–30 and Practical skills 2), mapped to the 2025–2027 syllabus. Each chapter has quick drills for first learning and structured exam-style questions at Paper 4 / Paper 5 standard, with hints and mark schemes. The <a href="#wording">mark-scheme wording</a> bank is for review.</p>
+  <div class="target">
+    <div class="tcell"><div class="v">≈100<span style="font-size:16px;color:var(--muted)">/130</span></div><div class="l">Target across Paper 4 + Paper 5 to bank an A comfortably (AS 79 carried forward)</div></div>
+    <div class="tcell"><div class="v">${got}<span style="font-size:16px;color:var(--muted)">/${all.length}</span></div><div class="l">Problems marked “Got it”</div></div>
+    <div class="tcell"><div class="v">${q}</div><div class="l">Problems waiting in your <a href="#review">review queue</a></div></div>
+  </div>
+  <section class="note"><h2>How to use this</h2>
+  <ol class="steps">
+   <li>Read a chapter’s notes once (15–25 min). The <b>Physics lens</b> boxes link the idea to something you already know; the <b>Exam trap</b> boxes are taken from examiner reports.</li>
+   <li>Close the notes and do the <b>quick drills</b>. Use hints one at a time; open the worked answer only after a real attempt.</li>
+   <li>When the drills feel easy, do the chapter’s <b>exam-style questions</b> under timed conditions (about 1.2 minutes per mark), then mark each part against its mark scheme. After finishing several chapters, try the <a href="#synoptic">synoptic questions</a>.</li>
+   <li>Mark each problem <b>Got it</b>, <b>Shaky</b> or <b>Missed</b>. Shaky and missed problems collect in the review queue. Redo them about a week later.</li>
+   <li>From January, spend one session a week on <a href="#mixed">mixed practice</a>, use the <a href="#map">reaction map</a> in flashcard mode until organic reagents come back instantly, and test yourself on the <a href="#wording">mark-scheme wording</a> before each topic test.</li>
+  </ol></section>
+  <section class="col" style="gap:10px"><h2>Suggested order for Option B</h2>
+  <ul class="path">
+   <li><b>Dec wk 1–2</b><span><a href="#chP2">Practical skills 2</a> (Paper 5 is the cheapest marks) and a baseline Paper 4.</span></li>
+   <li><b>Dec wk 3–4</b><span><a href="#ch25">Benzene</a> → <a href="#ch26">Acyl chlorides</a> → start the reaction map flashcards daily.</span></li>
+   <li><b>January</b><span><a href="#ch27">Nitrogen compounds</a>, <a href="#ch28">Polymers</a>, <a href="#ch29">Synthesis</a>, <a href="#ch30">NMR &amp; chromatography</a>. Follow your teacher’s order if it differs; do each chapter’s set before the topic test.</span></li>
+   <li><b>February</b><span>Physical and inorganic chapters (19–24) at maintenance pace: notes once, problems once, review queue weekly.</span></li>
+   <li><b>Mar–Apr</b><span>Full timed past papers (one Paper 4 + one Paper 5 a week); feed every lost mark back into the review queue.</span></li>
+  </ul></section>
+  <h2>Chapters</h2><div class="grid">`;
+  D.chapters.forEach(c=>{const st=stats(c);h+=`<a class="ccard" href="#${c.id}"><div class="m"><span><span class="dot" style="background:var(--${gcls(c.group)})"></span> Ch ${c.book}</span><span>Syllabus ${esc(c.syl)}</span></div><div class="t">${esc(c.title)}</div>${bar(st)}<div class="m"><span>${st.g} got · ${st.s} shaky · ${st.m} missed</span><span>${st.n} problems</span></div></a>`;});
+  h+=`</div><p class="foot">Problems are original, written in the style of 9701 Paper 4 and Paper 5 questions. For real past papers, use the Cambridge School Support Hub or <a href="https://www.savemyexams.com/a-level/chemistry/cie/past-papers/" target="_blank" rel="noopener">past paper archives</a>. Data values follow the 9701 Data Booklet where it gives them.</p>`;
+  $("#view").innerHTML=h;
+}
+
+function viewChapter(c,tab){
+  const st=stats(c); const ex=exOf(c);
+  let h=`<div class="eyebrow"><span class="dot" style="background:var(--${gcls(c.group)})"></span><span>${c.group}</span><span>Coursebook ch ${c.book}</span><span>Syllabus ${esc(c.syl)}</span></div>
+  <h1>${esc(c.title)}</h1><p class="lede">${c.blurb}</p>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="" aria-selected="${tab==="notes"}">Notes</button><button class="tab" role="tab" data-tab="-practice" aria-selected="${tab==="practice"}">Exam-style · ${ex.length}</button><button class="tab" role="tab" data-tab="-drills" aria-selected="${tab==="drills"}">Quick drills · ${c.problems.length}</button></div>
+  <div id="pane"></div>`;
+  $("#view").innerHTML=h;
+  $("#view").querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{location.hash=c.id+b.dataset.tab;}));
+  const pane=$("#pane");
+  if(tab==="notes"){
+    pane.innerHTML=`<div class="col" style="gap:14px">`+c.notes.map(n=>`<section class="note"><h2>${n.h}</h2>${n.body}</section>`).join("")+`<p class="foot">Revising definitions? The <a href="#wording">mark-scheme wording bank</a> lists the exact phrases that score, by topic.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn primary" href="#${c.id}-drills" style="text-decoration:none">Quick drills →</a><a class="btn" href="#${c.id}-practice" style="text-decoration:none">Exam-style questions →</a></div></div>`;
+  } else if(tab==="practice"){
+    pane.innerHTML=`<div class="col" style="gap:14px"><div class="secthead"><p>Structured questions at Paper 4 / Paper 5 standard: several parts, each with its own marks, hints and mark scheme. Time yourself at roughly 1.2 minutes per mark.</p></div><div class="col" id="plist" style="gap:16px">${ex.length?ex.map(p=>probCard(p,false)).join(""):`<div class="empty">No exam-style questions for this chapter yet.</div>`}</div></div>`;
+    if(ex.length) wireProbs($("#plist"),ex);
+  } else {
+    const skills=[...new Set(c.problems.map(p=>p.skill))];
+    let f=`<div class="filters"><button class="fbtn" data-f="all" aria-pressed="true">All</button>`+skills.map(s=>`<button class="fbtn" data-f="${s}" aria-pressed="false">${SKILLS[s]||s}</button>`).join("")+`<button class="fbtn" data-f="todo" aria-pressed="false">Not yet got</button></div>`;
+    const list=c.problems.map(p=>Object.assign({ch:c},p));
+    pane.innerHTML=`<div class="col" style="gap:14px"><div class="secthead"><p>Short single-skill problems for first learning. Once these feel easy, move to the exam-style questions.</p></div>${f}<div class="col" id="plist" style="gap:14px">${list.map(p=>probCard(p,false)).join("")}</div></div>`;
+    wireProbs($("#plist"),list);
+    pane.querySelectorAll(".fbtn").forEach(b=>b.addEventListener("click",()=>{
+      pane.querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+      const f=b.dataset.f;
+      pane.querySelectorAll(".prob").forEach(card=>{const p=list.find(x=>x.id===card.dataset.pid);card.hidden=!(f==="all"||(f==="todo"?S.st[p.id]!=="got":p.skill===f));});
+    }));
+  }
+}
+
+function viewSynoptic(){
+  const list=D.synoptic.map(q=>Object.assign({ch:SYN,kind:"exam"},q));
+  const tot=list.reduce((s,p)=>s+qMarks(p),0);
+  let h=`<div class="eyebrow"><span>Across chapters</span><span>${list.length} questions · ${tot} marks</span></div><h1>Synoptic questions</h1>
+  <p class="lede">Paper 4 questions regularly mix topics: a transition metal question ends in a titration and an E<sup>⊖</sup> calculation; an organic question needs pK<sub>a</sub> or Gibbs energy. These questions are built the same way. Do them after you have finished the relevant chapters.</p>
+  <div class="col" id="plist" style="gap:16px">${list.map(p=>probCard(p,false)).join("")}</div>`;
+  $("#view").innerHTML=h; wireProbs($("#plist"),list);
+}
+
+function viewWording(){
+  const W=D.wording; const topics=[...new Set(W.map(w=>w.t))];
+  S.rec=S.rec||{};
+  let h=`<div class="eyebrow"><span>Review tool</span><span>${W.length} phrases</span></div><h1>Mark-scheme wording</h1>
+  <p class="lede">What to write, and what not to, from 2023–25 mark schemes. Tap a row for the reason.</p>
+  <div class="mapbar"><input class="search" id="wq" type="search" placeholder="Search: buffer, lattice, lone pair…" aria-label="Search wording"><button class="fbtn" id="wtest" aria-pressed="false">Hide answers</button><button class="fbtn" id="wnr" aria-pressed="false">Not recalled</button></div>
+  <div class="filters" id="wf"><button class="fbtn" data-c="all" aria-pressed="true">All</button>${topics.map(t=>`<button class="fbtn" data-c="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
+  <div class="tw"><table class="wtbl" id="wl"><thead><tr><th class="wc">✓</th><th>When asked to…</th><th>Write</th><th>Not</th></tr></thead><tbody>${W.map((w,i)=>`<tr class="wr" data-i="${i}"><td class="wc"><input type="checkbox" id="wr${i}" aria-label="Recalled" ${S.rec[i]?"checked":""}></td><td class="wu">${w.use.replace(/\.$/,"")}</td><td class="ww"><span>${w.w}</span></td><td class="wn">${w.no||""}</td></tr><tr class="wy" data-i="${i}" hidden><td></td><td colspan="3">${w.why}</td></tr>`).join("")}</tbody></table></div>`;
+  $("#view").innerHTML=h;
+  let cf="all",nr=false;
+  const apply=()=>{const q=$("#wq").value.toLowerCase().trim();$("#wl").querySelectorAll("tr.wr").forEach(tr=>{const i=+tr.dataset.i,w=W[i];const txt=(w.t+w.w+w.use+w.why+(w.no||"")).replace(/<[^>]+>/g,"").toLowerCase();tr.hidden=!((cf==="all"||w.t===cf)&&(!q||txt.includes(q))&&(!nr||!S.rec[i]));const y=tr.nextElementSibling;if(tr.hidden)y.hidden=true;});};
+  $("#wq").addEventListener("input",apply);
+  $("#wf").addEventListener("click",e=>{const b=e.target.closest(".fbtn");if(!b)return;cf=b.dataset.c;$("#wf").querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));apply();});
+  $("#wtest").addEventListener("click",e=>{const on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",String(on));$("#wl").classList.toggle("wtest",on);$("#wl").querySelectorAll("tr.wr").forEach(x=>x.classList.remove("show"));});
+  $("#wnr").addEventListener("click",e=>{nr=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",String(nr));apply();});
+  $("#wl").addEventListener("change",e=>{const c=e.target.closest("input[type=checkbox]");if(!c)return;const i=+c.closest("tr").dataset.i;if(c.checked)S.rec[i]=1;else delete S.rec[i];save();});
+  $("#wl").addEventListener("click",e=>{if(e.target.closest("input"))return;const tr=e.target.closest("tr.wr");if(!tr)return;
+    if($("#wl").classList.contains("wtest")&&!tr.classList.contains("show")){tr.classList.add("show");return;}
+    const y=tr.nextElementSibling;y.hidden=!y.hidden;});
+}
+
+function viewList(kind){
+  let list, title, lede;
+  if(kind==="review"){
+    list=allProbs().filter(p=>S.st[p.id]==="miss"||S.st[p.id]==="shaky").sort((a,b)=>(S.st[a.id]==="miss"?0:1)-(S.st[b.id]==="miss"?0:1));
+    title="Review queue"; lede="Every problem you marked Shaky or Missed, missed ones first. Redo each without hints; mark it Got it once you can.";
+  } else {
+    const pool=allProbs().filter(p=>S.st[p.id]!=="got");
+    const src=pool.length>=8?pool:allProbs();
+    list=src.map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).slice(0,8).map(x=>x[1]);
+    title="Mixed practice"; lede="Eight problems drawn at random from across the chapters, skipping ones you already got. Mixing topics is harder than practising one chapter, and it is closer to how Paper 4 feels.";
+  }
+  let h=`<div class="eyebrow"><span>${kind==="review"?"Spaced review":"Interleaved practice"}</span></div><h1>${title}</h1><p class="lede">${lede}</p>`;
+  if(kind==="mixed") h+=`<div><button class="btn primary" id="reroll">Draw a new set</button></div>`;
+  h+= list.length?`<div class="col" id="plist" style="gap:14px">${list.map(p=>probCard(p,true)).join("")}</div>`:`<div class="empty">Nothing here yet. Problems you mark Shaky or Missed will appear here.</div>`;
+  $("#view").innerHTML=h;
+  if(list.length) wireProbs($("#plist"),list);
+  const rr=$("#reroll"); if(rr) rr.addEventListener("click",()=>viewList("mixed"));
+}
+
+function viewMap(){
+  const R=D.reactions;
+  const chs=[...new Set(R.map(r=>r.ch))];
+  let h=`<div class="eyebrow"><span>Organic · AS + A2</span><span>${R.length} reactions</span></div><h1>Reaction map</h1>
+  <p class="lede">Every organic conversion you can be asked for, with reagents and conditions. Paper 4 assumes the AS reactions too, so they are included. Turn on flashcard mode, cover the reagents, and say them aloud before you tap to reveal.</p>
+  <div class="mapbar"><input class="search" id="q" type="search" placeholder="Search, e.g. phenol, LiAlH4, nitrile" aria-label="Search reactions"><button class="fbtn" id="flash" aria-pressed="false">Flashcard mode</button></div>
+  <div class="filters" id="chf"><button class="fbtn" data-c="all" aria-pressed="true">All</button>${chs.map(c=>`<button class="fbtn" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("")}</div>
+  <div class="tw"><table class="maptbl" id="mt"><thead><tr><th>From</th><th>To</th><th>Reagents &amp; conditions</th><th>Type</th></tr></thead><tbody>${R.map((r,i)=>`<tr data-i="${i}"><td>${r.from}</td><td>${r.to}</td><td class="rc"><span>${r.rc}</span></td><td class="mono">${r.type}</td></tr>`).join("")}</tbody></table></div>`;
+  $("#view").innerHTML=h;
+  let cf="all";
+  const apply=()=>{const q=$("#q").value.toLowerCase().trim();$("#mt").querySelectorAll("tbody tr").forEach(tr=>{const r=R[tr.dataset.i];const txt=(r.from+r.to+r.rc+r.type).replace(/<[^>]+>/g,"").toLowerCase();tr.hidden=!((cf==="all"||r.ch===cf)&&(!q||txt.includes(q)));});};
+  $("#q").addEventListener("input",apply);
+  $("#chf").addEventListener("click",e=>{const b=e.target.closest(".fbtn");if(!b)return;cf=b.dataset.c;$("#chf").querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));apply();});
+  $("#flash").addEventListener("click",e=>{const on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",String(on));$("#mt").classList.toggle("hide",on);$("#mt").querySelectorAll(".rc").forEach(td=>td.classList.remove("show"));});
+  $("#mt").addEventListener("click",e=>{const td=e.target.closest(".rc");if(td)td.classList.toggle("show");});
+}
+
+
+/* ---------- definitions search ---------- */
+const norm=t=>String(t).replace(/<[^>]+>/g," ").replace(/&[a-z]+;/g," ").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[₀-₉]/g,d=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(d)]).replace(/[⁰¹²³⁴-⁹]/g,"").toLowerCase().replace(/[^a-z0-9δ⊖ ]+/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];}for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length];}
+let DIDX=null;
+function defIndex(){if(DIDX)return DIDX;DIDX=(D.defs||[]).map(e=>{const names=[e.term].concat(e.al.split(",")).map(x=>x.trim()).filter(Boolean);return{e,names,nn:names.map(norm),body:norm(e.d+" "+e.t+" "+(e.note||""))};});return DIDX;}
+function tokScore(x,tok){let best=0,via=null;
+  x.nn.forEach((n,i)=>{let s=0;if(n===tok)s=100;else if(n.startsWith(tok))s=80;else if(n.split(" ").some(w=>w.startsWith(tok)))s=60;else if(tok.length>=3&&n.includes(tok))s=40;
+    else if(tok.length>=4){const tol=tok.length>=7?2:1;if(n.split(" ").some(w=>lev(tok,w.slice(0,tok.length))<=tol||lev(tok,w)<=tol))s=28;}
+    if(i>0&&s)s-=4; if(s>best){best=s;via=i>0?x.names[i]:null;}});
+  if(!best&&(tok.length>=5?x.body.includes(tok):(" "+x.body).includes(" "+tok))){best=12;via="in definition";}
+  return{s:best,via};}
+function searchDefs(q){const toks=norm(q).split(" ").filter(Boolean);if(!toks.length)return[];
+  const out=[];defIndex().forEach(x=>{let tot=0,via=null;for(const t of toks){const r=tokScore(x,t);if(!r.s)return;tot+=r.s;if(r.via&&!via)via=r.via;}
+    const full=norm(q);if(x.nn[0].startsWith(full))tot+=30;out.push({x,score:tot,via});});
+  return out.sort((a,b)=>b.score-a.score||a.x.e.n-b.x.e.n);}
+function hl(text,q){const toks=norm(q).split(" ").filter(t=>t.length>0);let h=esc(text);toks.forEach(t=>{const re=new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");h=h.replace(re,"<mark>$1</mark>");});return h;}
+function viewDefs(){
+  const E=D.defs||[]; const topics=[...new Set(E.map(e=>e.t))];
+  let lvf="all",tf="all",q="";
+  let h=`<div class="eyebrow"><span>From your A2-definitions sheet</span><span>${E.length} definitions</span></div><h1>Definitions</h1>
+  <p class="lede">Every definition from your 9701 definitions list, searchable. Suggestions appear as you type and match terms, abbreviations (K<sub>a</sub>, IE1, E cell…) and small typos. Blue notes show where the sheet differs from the 2025–27 syllabus or recent mark schemes.</p>
+  <div class="mapbar"><div class="combo"><input class="search" id="dq" type="search" autocomplete="off" placeholder="Start typing, e.g. latt, ligand, half, Ka" aria-label="Search definitions" role="combobox" aria-expanded="false" aria-controls="dsug" aria-autocomplete="list"><ul class="sugg" id="dsug" role="listbox" hidden></ul></div><button class="fbtn" id="drec" aria-pressed="false">Recall mode</button></div>
+  <div class="filters" id="dlv"><button class="fbtn" data-v="all" aria-pressed="true">AS + A2</button><button class="fbtn" data-v="AS" aria-pressed="false">AS</button><button class="fbtn" data-v="A2" aria-pressed="false">A2</button></div>
+  <div class="filters" id="dtf"><button class="fbtn" data-v="all" aria-pressed="true">All topics</button>${topics.map(t=>`<button class="fbtn" data-v="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
+  <p class="foot" id="dcount"></p><div class="col" id="dl" style="gap:10px"></div>`;
+  $("#view").innerHTML=h;
+  const inp=$("#dq"),sug=$("#dsug"),dl=$("#dl");let sel=-1,cur=[];
+  const card=e=>`<div class="dcard" id="def-${e.n}" data-n="${e.n}"><div class="dh"><span class="dn">${e.n}</span><span class="dt">${q?hl(e.term.replace(/<[^>]+>/g,""),q):e.term}</span><span class="lv ${e.lv.includes("A2")?"A2":""}">${e.lv}</span><span class="chip">${esc(e.t)}</span></div><div class="dd"><span>${e.d}</span></div>${e.note?`<div class="dnote">${e.note}</div>`:""}</div>`;
+  const lvOk=e=>lvf==="all"||e.lv.includes(lvf);
+  function renderList(){
+    let list;
+    if(q.trim()){list=searchDefs(q).map(r=>r.x.e);}else list=E.slice();
+    list=list.filter(e=>lvOk(e)&&(tf==="all"||e.t===tf));
+    dl.innerHTML=list.length?list.map(card).join(""):`<div class="empty">No definitions match “${esc(q)}”. Try fewer letters or a different word.</div>`;
+    $("#dcount").textContent=q.trim()?`${list.length} match${list.length===1?"":"es"}, best first`:`${list.length} shown`;
+  }
+  function renderSug(){
+    if(!q.trim()){sug.hidden=true;inp.setAttribute("aria-expanded","false");return;}
+    cur=searchDefs(q).filter(r=>lvOk(r.x.e)).slice(0,8);sel=-1;
+    sug.innerHTML=cur.length?cur.map((r,i)=>{const e=r.x.e;const meta=r.via==="in definition"?"found in the definition":(r.via?`matches “${esc(r.via)}”`:esc(e.t));return `<li role="option" id="sg${i}" data-i="${i}" aria-selected="false"><span class="st">${hl(e.term.replace(/<[^>]+>/g,""),q)}</span><span class="sl">${e.lv}</span><span class="sm">${meta}</span></li>`;}).join(""):`<li class="none">No suggestions</li>`;
+    sug.hidden=false;inp.setAttribute("aria-expanded","true");
+  }
+  function mark(i){sug.querySelectorAll("li[role=option]").forEach((li,j)=>li.setAttribute("aria-selected",String(j===i)));sel=i;if(i>=0)inp.setAttribute("aria-activedescendant","sg"+i);}
+  function choose(i){const r=cur[i];if(!r)return;const e=r.x.e;q=e.term.replace(/<[^>]+>/g,"");inp.value=q;sug.hidden=true;inp.setAttribute("aria-expanded","false");
+    lvf="all";tf="all";$("#dlv").querySelectorAll(".fbtn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==="all")));$("#dtf").querySelectorAll(".fbtn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==="all")));
+    renderList();const el=$("#def-"+e.n);if(el){el.scrollIntoView({block:"start",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1400);}}
+  inp.addEventListener("input",()=>{q=inp.value;renderSug();renderList();});
+  inp.addEventListener("focus",()=>{if(q.trim())renderSug();});
+  inp.addEventListener("keydown",e=>{if(sug.hidden)return;const n=cur.length;
+    if(e.key==="ArrowDown"){e.preventDefault();mark(n?(sel+1)%n:-1);}
+    else if(e.key==="ArrowUp"){e.preventDefault();mark(n?(sel-1+n)%n:-1);}
+    else if(e.key==="Enter"){e.preventDefault();choose(sel>=0?sel:0);}
+    else if(e.key==="Escape"){sug.hidden=true;inp.setAttribute("aria-expanded","false");}});
+  sug.addEventListener("mousedown",e=>{const li=e.target.closest("li[role=option]");if(li){e.preventDefault();choose(+li.dataset.i);}});
+  document.addEventListener("click",e=>{if(!e.target.closest(".combo")&&sug){sug.hidden=true;}},{once:false});
+  $("#dlv").addEventListener("click",e=>{const b=e.target.closest(".fbtn");if(!b)return;lvf=b.dataset.v;$("#dlv").querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderList();});
+  $("#dtf").addEventListener("click",e=>{const b=e.target.closest(".fbtn");if(!b)return;tf=b.dataset.v;$("#dtf").querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderList();});
+  $("#drec").addEventListener("click",e=>{const on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",String(on));dl.classList.toggle("drecall",on);});
+  dl.addEventListener("click",e=>{const d=e.target.closest(".dd");if(d&&dl.classList.contains("drecall"))d.parentElement.classList.toggle("show");});
+  renderList();
+}
+function currentRoute(){
+  const h=(location.hash||"#home").slice(1);
+  if(["map","review","mixed","home","synoptic","wording","definitions"].includes(h)) return {r:h};
+  const m=h.match(/^(ch[0-9A-Za-z]+)(-practice|-drills)?$/);
+  if(m&&chById(m[1])) return {r:m[1],tab:m[2]?m[2].slice(1):"notes"};
+  return {r:"home"};
+}
+function route(){
+  const {r,tab}=currentRoute();
+  rail(r);
+  if(r==="home") viewHome(); else if(r==="map") viewMap(); else if(r==="synoptic") viewSynoptic(); else if(r==="wording") viewWording(); else if(r==="definitions") viewDefs(); else if(r==="review"||r==="mixed") viewList(r); else viewChapter(chById(r),tab);
+  $("#rail").classList.remove("open"); $("#scrim").classList.remove("on");
+  window.scrollTo(0,0);
+}
+$("#menuBtn").addEventListener("click",()=>{$("#rail").classList.add("open");$("#scrim").classList.add("on");});
+$("#scrim").addEventListener("click",()=>{$("#rail").classList.remove("open");$("#scrim").classList.remove("on");});
+window.addEventListener("hashchange",route);
+route();
+})();
+</script>

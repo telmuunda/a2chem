@@ -1,0 +1,30 @@
+A2.exams.ch30=[
+{id:"30.E1",title:"¹H and ¹³C NMR of an ester",diff:3,tags:["NMR table","splitting","isomer prediction"],
+stem:`<p>Compound A is ethyl 2-methylpropanoate, (CH₃)₂CHCOOCH₂CH₃. Its ¹H NMR spectrum in CDCl₃ has four peaks, at δ 1.15, 1.25, 2.50 and 4.10.</p>`,
+parts:[
+{l:"(a)",m:1,q:`<p>State the substance used as the reference (δ = 0) and explain why CDCl₃ is used as the solvent.</p>`,a:`<p>TMS / tetramethylsilane; CDCl₃ has no ¹H so does not give a peak <span class="mk">[1]</span></p>`},
+{l:"(b)",m:2,q:`<p>State the number of peaks in the ¹³C NMR spectrum of A and the δ range in which the C=O carbon absorbs.</p>`,a:`<p>5 <span class="mk">[1]</span></p><p>160–185 ppm (ester C=O) <span class="mk">[1]</span></p>`},
+{l:"(c)",m:4,q:`<p>For each ¹H peak, give the proton environment, the relative number of H, the splitting pattern and the number of H on adjacent carbons.</p>`,h:["Which protons are next to O? Next to C=O? On an isopropyl group?"],a:`<p>δ 1.15: (CH₃)₂CH–, 6H, doublet, 1 adjacent H <span class="mk">[1]</span></p><p>δ 1.25: –OCH₂CH₃, 3H, triplet, 2 adjacent H <span class="mk">[1]</span></p><p>δ 2.50: –CH–C=O, 1H, multiplet (septet), 6 adjacent H <span class="mk">[1]</span></p><p>δ 4.10: –O–CH₂–, 2H, quartet, 3 adjacent H <span class="mk">[1]</span></p>`},
+{l:"(d)",m:1,q:`<p>Explain why the CH₂ protons absorb at a higher chemical shift than the CH proton.</p>`,a:`<p>the CH₂ is bonded to the (more electronegative) O atom, which withdraws more electron density (deshields more) than the C=O group does for the CH <span class="mk">[1]</span></p>`},
+{l:"(e)",m:2,q:`<p>Propyl propanoate, CH₃CH₂COOCH₂CH₂CH₃, is an isomer of A. Predict the number of ¹H peaks and identify the protons that give a sextet.</p>`,a:`<p>5 peaks <span class="mk">[1]</span></p><p>the middle CH₂ of the propyl group (5 adjacent H: 2 + 3) <span class="mk">[1]</span></p>`}
+]},
+{id:"30.E2",title:"Chromatography: TLC of amino acids and GLC of alcohols",diff:2,tags:["Rf","retention time","peak areas"],
+parts:[
+{l:"(a)",m:2,q:`<p>A TLC plate (polar silica) is run with a mixture and three standards. The solvent front moved 9.0 cm. The mixture gave spots at 2.7 cm and 6.3 cm. Calculate the R<sub>f</sub> values of the spots.</p>`,a:`<p>0.30 <span class="mk">[1]</span> and 0.70 <span class="mk">[1]</span></p>`},
+{l:"(b)",m:2,q:`<p>The spots are colourless amino acids. State how they are made visible, and explain why the more polar amino acid has the lower R<sub>f</sub>.</p>`,a:`<p>spray with ninhydrin (locating agent) or use UV light <span class="mk">[1]</span></p><p>it is adsorbed more strongly onto the polar stationary phase, so it moves more slowly with the solvent <span class="mk">[1]</span></p>`},
+{l:"(c)",m:1,q:`<p>Explain what is meant by retention time in gas–liquid chromatography.</p>`,a:`<p>the time taken from injection of the sample to the component reaching the detector <span class="mk">[1]</span></p>`},
+{l:"(d)",m:2,q:`<p>A GLC chromatogram of a mixture of ethanol, propan-1-ol and butan-1-ol has peak areas of 1.8, 3.0 and 1.2 cm² respectively. Calculate the percentage of each alcohol, and state one assumption.</p>`,a:`<p>ethanol 30%, propan-1-ol 50%, butan-1-ol 20% <span class="mk">[1]</span></p><p>assumes the detector responds equally to each compound (peak area is proportional to amount) <span class="mk">[1]</span></p>`},
+{l:"(e)",m:2,q:`<p>Suggest a suitable mobile phase and stationary phase for this GLC, and explain the order in which the alcohols emerge.</p>`,a:`<p>mobile: an unreactive gas such as helium or nitrogen; stationary: a high boiling point liquid (on a solid support) <span class="mk">[1]</span></p><p>ethanol first, butan-1-ol last: larger molecules are less volatile and interact more with the stationary phase <span class="mk">[1]</span></p>`},
+{l:"(f)",m:1,q:`<p>The ¹H NMR spectrum of propan-1-ol is recorded, then D₂O is added and the spectrum recorded again. State which peak disappears and why.</p>`,a:`<p>the O–H peak, because H exchanges with D, which gives no signal <span class="mk">[1]</span></p>`}
+]},
+{id:"30.E3",title:"Identifying a carboxylic acid from all the evidence",diff:3,tags:["combined techniques","formula","derivative NMR"],
+stem:`<p>Compound Y contains C 58.8%, H 9.8% and O 31.4% by mass. Its mass spectrum has a molecular ion peak at m/e 102. Its infrared spectrum shows a very broad absorption at 2500–3000 cm⁻¹ and a strong absorption at 1710 cm⁻¹. Its ¹H NMR spectrum has only two peaks: δ 1.2 (singlet, 9H) and δ 12.0 (singlet, 1H).</p>`,
+parts:[
+{l:"(a)",m:2,q:`<p>Show that the molecular formula of Y is C₅H₁₀O₂.</p>`,a:`<p>C 4.90 : H 9.8 : O 1.96 → 2.5 : 5 : 1 → C₅H₁₀O₂ <span class="mk">[1]</span></p><p>M<sub>r</sub> of C₅H₁₀O₂ = 102, matching the molecular ion <span class="mk">[1]</span></p>`},
+{l:"(b)",m:1,q:`<p>Identify the functional group shown by the infrared spectrum.</p>`,a:`<p>carboxylic acid: O–H (very broad) and C=O <span class="mk">[1]</span></p>`},
+{l:"(c)",m:2,q:`<p>Use the ¹H NMR data to identify Y. Explain the 9H singlet and state what happens to the δ 12.0 peak when D₂O is added.</p>`,a:`<p>Y is 2,2-dimethylpropanoic acid, (CH₃)₃CCOOH: nine equivalent H with no H on the adjacent carbon <span class="mk">[1]</span></p><p>the δ 12.0 (COOH) peak disappears <span class="mk">[1]</span></p>`},
+{l:"(d)",m:1,q:`<p>State the number of peaks in the ¹³C NMR spectrum of Y.</p>`,a:`<p>3 <span class="mk">[1]</span></p>`},
+{l:"(e)",m:3,q:`<p>Y reacts with SOCl₂ to form Z, which reacts with ethanol to form an ester. Give the structures of Z and the ester, and describe how the ¹H NMR spectrum of the ester differs from that of Y.</p>`,a:`<p>Z: (CH₃)₃CCOCl <span class="mk">[1]</span>; ester (CH₃)₃CCOOCH₂CH₃ <span class="mk">[1]</span></p><p>no peak at δ 12.0; new quartet (2H, δ ≈4.1) and triplet (3H, δ ≈1.2) <span class="mk">[1]</span></p>`},
+{l:"(f)",m:1,q:`<p>Predict the height of the [M+1]⁺ peak relative to the molecular ion peak of Y.</p>`,a:`<p>5 × 1.1 = 5.5% of the M⁺ peak <span class="mk">[1]</span></p>`}
+]}
+];

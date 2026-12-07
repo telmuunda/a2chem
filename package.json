@@ -1,0 +1,12 @@
+{
+  "name": "a2-chemistry-companion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-capable study app for Cambridge 9701 A Level Chemistry (A2)",
+  "scripts": {
+    "build": "python3 build.py",
+    "check": "node tools/check.js",
+    "serve": "python3 -m http.server 8000 -d docs"
+  },
+  "devDependencies": { "playwright": "^1.48.0" }
+}

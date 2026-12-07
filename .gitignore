@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+.DS_Store
+*.zip
+# private study notes / handoff (contains personal details) – keep out of the public repo
+HANDOFF.md

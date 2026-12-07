@@ -1,0 +1,19 @@
+name: check
+on: [push, pull_request]
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build
+        run: python3 build.py
+      - name: docs/ must be up to date (run `python3 build.py` and commit)
+        run: git diff --exit-code -- docs
+      - name: Install Playwright
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: Data + render checks
+        run: node tools/check.js
