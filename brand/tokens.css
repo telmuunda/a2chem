@@ -1,0 +1,48 @@
+/* A2 Chem brand tokens — single source of truth. Inlined into the app and brand page by build.py.
+   Concept: "Colours from the bench". Permanganate violet is the brand; each topic area borrows the colour of its own chemistry. */
+:root{
+  /* neutrals — filter paper + aubergine ink */
+  --paper:#F7F4EC; --surface:#FFFFFF; --sunk:#EFEBDF; --line:#DED8C8;
+  --ink:#1B1633; --muted:#5E5873;
+  /* brand — permanganate */
+  --brand:#5B2BA6; --brand-ink:#FFFFFF; --brand-soft:#ECE5F8; --endpoint:#F2A93B; /* endpoint = the indicator drop; mark detail only, never text */
+  /* topic areas — the bench */
+  --phys:#1F5FB0;   /* Physical   · copper(II) blue    */
+  --inorg:#B8501A;  /* Inorganic  · dichromate orange  */
+  --org:#17784A;    /* Organic    · nickel green       */
+  --anal:#0B7285;   /* Analysis   · cobalt aqua        */
+  --prac:#625C70;   /* Practical  · graphite           */
+  /* status */
+  --got:#17784A; --shaky:#8F5F00; --miss:#B3261E;
+  --got-soft:#DDF1E6; --shaky-soft:#F8EBCB; --miss-soft:#FADFDC;
+  /* callouts */
+  --trap:#B4175A; --trap-soft:#FBE6EF; --lens:#0B7285; --lens-soft:#DFF1F3; --key-soft:#EEE8F8;
+  /* type */
+  --f-display:"Fraunces Variable","Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* shape + depth */
+  --r-sm:8px; --r-md:12px; --r-lg:18px;
+  --shadow-1:0 1px 2px rgba(27,22,51,.06),0 2px 8px rgba(27,22,51,.05);
+  --shadow-2:0 2px 4px rgba(27,22,51,.06),0 12px 32px rgba(27,22,51,.10);
+  --grid-dot:rgba(27,22,51,.10);
+  /* legacy aliases used throughout the app */
+  --bg:var(--paper); --accent:var(--brand); --accent-ink:var(--brand-ink); --accent-soft:var(--brand-soft);
+  --rail:292px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#130F20; --surface:#1C172D; --sunk:#251F3A; --line:#342D4D; --ink:#EEE9FA; --muted:#A9A1C2;
+  --brand:#B79CFF; --brand-ink:#130F20; --brand-soft:#2D2250;
+  --phys:#7FB0FF; --inorg:#F0A064; --org:#5FD39A; --anal:#55C7D9; --prac:#B1AAC4;
+  --got:#5FD39A; --shaky:#E8BB55; --miss:#FF8A7E; --got-soft:#17332A; --shaky-soft:#34291A; --miss-soft:#3B1F1F;
+  --trap:#FF86B3; --trap-soft:#3A1B2C; --lens:#55C7D9; --lens-soft:#143038; --key-soft:#2A2145;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 12px 32px rgba(0,0,0,.45); --grid-dot:rgba(238,233,250,.07);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#130F20; --surface:#1C172D; --sunk:#251F3A; --line:#342D4D; --ink:#EEE9FA; --muted:#A9A1C2;
+  --brand:#B79CFF; --brand-ink:#130F20; --brand-soft:#2D2250;
+  --phys:#7FB0FF; --inorg:#F0A064; --org:#5FD39A; --anal:#55C7D9; --prac:#B1AAC4;
+  --got:#5FD39A; --shaky:#E8BB55; --miss:#FF8A7E; --got-soft:#17332A; --shaky-soft:#34291A; --miss-soft:#3B1F1F;
+  --trap:#FF86B3; --trap-soft:#3A1B2C; --lens:#55C7D9; --lens-soft:#143038; --key-soft:#2A2145;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 12px 32px rgba(0,0,0,.45); --grid-dot:rgba(238,233,250,.07);
+  color-scheme:dark}

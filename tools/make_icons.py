@@ -4,7 +4,7 @@ import math, pathlib
 from PIL import Image, ImageDraw
 out = pathlib.Path(__file__).resolve().parent.parent / "src/pwa/icons"
 out.mkdir(parents=True, exist_ok=True)
-BG, FG = (47, 75, 219), (255, 255, 255)   # --accent and white
+BG, FG, DOT = (91, 43, 166), (255, 255, 255), (242, 169, 59)   # --brand, white, --endpoint
 
 def draw(size, radius_frac, hex_frac):
     S = size * 4
@@ -20,6 +20,8 @@ def draw(size, radius_frac, hex_frac):
         d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=FG)
     r2 = R * 0.52
     d.ellipse([c - r2, c - r2, c + r2, c + r2], outline=FG, width=int(S * 0.03))
+    rd = S * 0.05 * (hex_frac / 0.32)
+    d.ellipse([c - rd, c - rd, c + rd, c + rd], fill=DOT)
     return im.resize((size, size), Image.LANCZOS)
 
 for n in (192, 512):
@@ -27,5 +29,5 @@ for n in (192, 512):
     draw(n, 0, 0.27).save(out / f"maskable-{n}.png")
 draw(180, 0, 0.30).convert("RGB").save(out / "apple-touch-icon.png")
 draw(32, 0.22, 0.34).save(out / "favicon-32.png")
-# icon.svg is hand-written (same geometry)
+# icon.svg = brand/logo-mark.svg (same geometry)
 print("icons written to", out)

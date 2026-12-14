@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 Chem — Brand kit</title>
+<meta name="description" content="Colours, type, logo, components and share-card templates for the A2 Chemistry Companion.">
+<meta name="theme-color" content="#5B2BA6">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+/* self-hosted fonts: Fraunces (variable), IBM Plex Sans, IBM Plex Mono — SIL Open Font License 1.1 */
+/* fraunces-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fonts/fraunces-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* fraunces-latin-wght-normal */
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fonts/fraunces-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* ibm-plex-sans-greek-400-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-greek-400-normal.woff2) format('woff2');
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+/* ibm-plex-sans-latin-ext-400-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* ibm-plex-sans-latin-400-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* ibm-plex-sans-greek-500-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-sans-greek-500-normal.woff2) format('woff2');
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+/* ibm-plex-sans-latin-ext-500-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* ibm-plex-sans-latin-500-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* ibm-plex-sans-greek-600-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/ibm-plex-sans-greek-600-normal.woff2) format('woff2');
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+/* ibm-plex-sans-latin-ext-600-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* ibm-plex-sans-latin-600-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* ibm-plex-sans-greek-400-italic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-greek-400-italic.woff2) format('woff2');
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+/* ibm-plex-sans-latin-ext-400-italic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* ibm-plex-sans-latin-400-italic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* ibm-plex-mono-latin-ext-400-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* ibm-plex-mono-latin-400-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* ibm-plex-mono-latin-ext-500-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* ibm-plex-mono-latin-500-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* A2 Chem brand tokens — single source of truth. Inlined into the app and brand page by build.py.
+   Concept: "Colours from the bench". Permanganate violet is the brand; each topic area borrows the colour of its own chemistry. */
+:root{
+  /* neutrals — filter paper + aubergine ink */
+  --paper:#F7F4EC; --surface:#FFFFFF; --sunk:#EFEBDF; --line:#DED8C8;
+  --ink:#1B1633; --muted:#5E5873;
+  /* brand — permanganate */
+  --brand:#5B2BA6; --brand-ink:#FFFFFF; --brand-soft:#ECE5F8; --endpoint:#F2A93B; /* endpoint = the indicator drop; mark detail only, never text */
+  /* topic areas — the bench */
+  --phys:#1F5FB0;   /* Physical   · copper(II) blue    */
+  --inorg:#B8501A;  /* Inorganic  · dichromate orange  */
+  --org:#17784A;    /* Organic    · nickel green       */
+  --anal:#0B7285;   /* Analysis   · cobalt aqua        */
+  --prac:#625C70;   /* Practical  · graphite           */
+  /* status */
+  --got:#17784A; --shaky:#8F5F00; --miss:#B3261E;
+  --got-soft:#DDF1E6; --shaky-soft:#F8EBCB; --miss-soft:#FADFDC;
+  /* callouts */
+  --trap:#B4175A; --trap-soft:#FBE6EF; --lens:#0B7285; --lens-soft:#DFF1F3; --key-soft:#EEE8F8;
+  /* type */
+  --f-display:"Fraunces Variable","Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* shape + depth */
+  --r-sm:8px; --r-md:12px; --r-lg:18px;
+  --shadow-1:0 1px 2px rgba(27,22,51,.06),0 2px 8px rgba(27,22,51,.05);
+  --shadow-2:0 2px 4px rgba(27,22,51,.06),0 12px 32px rgba(27,22,51,.10);
+  --grid-dot:rgba(27,22,51,.10);
+  /* legacy aliases used throughout the app */
+  --bg:var(--paper); --accent:var(--brand); --accent-ink:var(--brand-ink); --accent-soft:var(--brand-soft);
+  --rail:292px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#130F20; --surface:#1C172D; --sunk:#251F3A; --line:#342D4D; --ink:#EEE9FA; --muted:#A9A1C2;
+  --brand:#B79CFF; --brand-ink:#130F20; --brand-soft:#2D2250;
+  --phys:#7FB0FF; --inorg:#F0A064; --org:#5FD39A; --anal:#55C7D9; --prac:#B1AAC4;
+  --got:#5FD39A; --shaky:#E8BB55; --miss:#FF8A7E; --got-soft:#17332A; --shaky-soft:#34291A; --miss-soft:#3B1F1F;
+  --trap:#FF86B3; --trap-soft:#3A1B2C; --lens:#55C7D9; --lens-soft:#143038; --key-soft:#2A2145;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 12px 32px rgba(0,0,0,.45); --grid-dot:rgba(238,233,250,.07);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#130F20; --surface:#1C172D; --sunk:#251F3A; --line:#342D4D; --ink:#EEE9FA; --muted:#A9A1C2;
+  --brand:#B79CFF; --brand-ink:#130F20; --brand-soft:#2D2250;
+  --phys:#7FB0FF; --inorg:#F0A064; --org:#5FD39A; --anal:#55C7D9; --prac:#B1AAC4;
+  --got:#5FD39A; --shaky:#E8BB55; --miss:#FF8A7E; --got-soft:#17332A; --shaky-soft:#34291A; --miss-soft:#3B1F1F;
+  --trap:#FF86B3; --trap-soft:#3A1B2C; --lens:#55C7D9; --lens-soft:#143038; --key-soft:#2A2145;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 12px 32px rgba(0,0,0,.45); --grid-dot:rgba(238,233,250,.07);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header.top{background:var(--brand);color:var(--brand-ink)}
+header.top .wrap{padding-block:clamp(36px,7vw,72px) clamp(28px,5vw,48px);display:grid;gap:14px}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--f-display);font-weight:650;font-size:clamp(38px,7vw,72px);line-height:1;letter-spacing:-.03em;margin:0}
+h1 i{font-style:normal;color:var(--endpoint)}
+header.top p{max-width:56ch;font-size:18px;margin:0;opacity:.92}
+header.top .bar{display:flex;gap:6px;height:8px;margin-top:10px}
+header.top .bar i{flex:1;border-radius:99px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;align-items:center}
+nav.toc a{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:12px 10px;white-space:nowrap}
+nav.toc a:hover{color:var(--brand)}
+nav.toc button{margin-left:auto;font:inherit;font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
+section{padding-block:clamp(32px,5vw,56px);border-bottom:1px solid var(--line)}
+h2{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
+h2 small{display:block;font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.lead{color:var(--muted);max-width:64ch;margin:0 0 24px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-1);padding:20px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:4px 0;font-size:14.5px;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:12.5px}
+/* logo */
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.lbox{border-radius:var(--r-md);border:1px solid var(--line);min-height:170px;display:grid;place-items:center;padding:24px;background:var(--surface)}
+.lbox.dark{background:#1B1633;border-color:#1B1633;color:#EEE9FA}
+.lbox.violet{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.lock{display:inline-flex;align-items:center;gap:14px}
+.lock svg{width:64px;height:64px;display:block}
+.lock b{white-space:nowrap;font-family:var(--f-display);font-weight:650;font-size:38px;letter-spacing:-.02em;line-height:1}
+.lock b i{font-style:normal;color:var(--brand)}
+.lbox.dark .lock b i{color:#B79CFF}.lbox.violet .lock b i{color:var(--endpoint)}
+.mono-mark svg{width:84px;height:84px}
+.clear{position:relative;padding:28px;border:1px dashed var(--muted);border-radius:6px}
+.clear::after{content:"x";position:absolute;top:4px;left:10px;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+/* colour */
+.sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-1)}
+.sw .c{height:84px;display:flex;align-items:flex-end;padding:10px 12px;font-family:var(--f-mono);font-size:12px}
+.sw .t{padding:10px 12px;font-size:13px}
+.sw .t b{display:block;font-size:14px}
+.sw .t span{color:var(--muted);font-family:var(--f-mono);font-size:11.5px}
+.ratio{float:right}
+/* type */
+.spec{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.spec .k{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:560px){.spec{grid-template-columns:1fr}}
+/* components */
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font:500 13.5px var(--f-body);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.chip{font-family:var(--f-mono);font-size:11.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.call{border-radius:8px;padding:12px 16px;margin:8px 0;font-size:14.5px;border-left:4px solid}
+.call b.t{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.call.lens{background:var(--lens-soft);border-color:var(--lens)}.call.lens b.t{color:var(--lens)}.call.lens b.t::before{content:"◎  "}
+.call.trap{background:var(--trap-soft);border-color:var(--trap)}.call.trap b.t{color:var(--trap)}.call.trap b.t::before{content:"▲  "}
+.call.key{background:var(--key-soft);border-color:var(--brand)}.call.key b.t{color:var(--brand)}.call.key b.t::before{content:"★  "}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:var(--sunk);font:500 11.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.rate button{font:13px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:4px 11px;margin-right:6px}
+.rate .g{background:var(--got-soft);border-color:var(--got);color:var(--got)}
+.rate .s{background:var(--shaky-soft);border-color:var(--shaky);color:var(--shaky)}
+.rate .m{background:var(--miss-soft);border-color:var(--miss);color:var(--miss)}
+/* share cards */
+.cards{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.fit{--s:.3;width:calc(1080px*var(--s));flex:none}
+.fit.wide{--s:.4;width:calc(1200px*var(--s))}
+.sc{transform-origin:top left;transform:scale(var(--s));width:1080px;position:relative;overflow:hidden;background:var(--surface);color:var(--ink);font-family:var(--f-body);border:3px solid var(--line)}
+.fit .box{height:calc(var(--h)*var(--s));overflow:hidden;border-radius:calc(18px);box-shadow:var(--shadow-2)}
+.sc .stripe{height:28px;background:var(--dom)}
+.sc .in{padding:84px 80px;display:flex;flex-direction:column;height:calc(100% - 28px)}
+.sc .lab{font-family:var(--f-mono);font-size:30px;letter-spacing:.1em;text-transform:uppercase;color:var(--dom);font-weight:500}
+.sc h4{font-family:var(--f-display);font-weight:650;font-size:112px;line-height:1;letter-spacing:-.03em;margin:28px 0 36px}
+.sc p{font-size:44px;line-height:1.35;margin:0;max-width:30ch}
+.sc .foot{margin-top:auto;display:flex;align-items:center;gap:20px;font-family:var(--f-display);font-weight:650;font-size:44px}
+.sc .foot svg{width:72px;height:72px}
+.sc .foot span{margin-left:auto;font-family:var(--f-mono);font-weight:400;font-size:26px;color:var(--muted);letter-spacing:.06em}
+.sc.warn{background:var(--trap-soft)}
+.sc.og{width:1200px;height:630px;background:var(--paper)}
+.sc.og .in{padding:64px 72px;flex-direction:row;gap:56px;align-items:center}
+.sc.og h4{font-size:104px;margin:14px 0 18px}
+.sc.og p{font-size:36px}
+ul.rules{margin:0;padding-left:20px}ul.rules li{margin:5px 0;font-size:14.5px}
+.do h3::before{content:"✓ ";color:var(--got)}.dont h3::before{content:"✕ ";color:var(--miss)}
+footer{padding:36px 0 64px;color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Brand kit · v1</div>
+  <h1>A2 <i>Chem</i></h1>
+  <p>A calm, paper-and-ink study companion. Colours come from the chemistry bench; type feels like a good textbook; everything reads on a phone first.</p>
+  <div class="bar"><i style="background:var(--phys)"></i><i style="background:var(--inorg)"></i><i style="background:var(--org)"></i><i style="background:var(--anal)"></i><i style="background:var(--prac)"></i></div>
+</div></header>
+<nav class="toc"><div class="wrap">
+  <a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#ui">Components</a><a href="#cards">Share cards</a><a href="#rules">Rules</a>
+  <button id="th" type="button">Light / dark</button>
+</div></nav>
+<main class="wrap">
+
+<section id="concept">
+  <h2><small>01 · Idea</small>Colours from the bench</h2>
+  <p class="lead">Permanganate violet is the brand. Each topic area borrows the colour of its own chemistry, so a reader always knows where they are. Cream paper and aubergine ink keep long reading sessions soft.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Paper &amp; ink</h3><p>Warm paper background, near-black violet text. Cards are white; dark mode flips to deep aubergine.</p></div>
+    <div class="card"><h3>One brand colour</h3><p>Violet is used for actions, links, the active item and the logo. Never for topic labels.</p></div>
+    <div class="card"><h3>Topic colours</h3><p>Five bench colours tag chapters, stripes and diagrams. They carry meaning, so they are not used for decoration.</p></div>
+  </div>
+</section>
+
+<section id="logo">
+  <h2><small>02 · Logo</small>Benzene ring + end-point drop</h2>
+  <p class="lead">A hexagon (benzene) holding a ring and a single amber drop, the moment a titration turns. Use the tile as the app icon and the mono mark on one-colour backgrounds.</p>
+  <div class="logos">
+    <div class="lbox"><div class="lock"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="var(--brand)"/><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="var(--brand-ink)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="var(--brand-ink)" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="var(--endpoint)"/></svg><b>A2 <i>Chem</i></b></div></div>
+    <div class="lbox dark"><div class="lock"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#B79CFF"/><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="#130F20" stroke-width="4.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="#130F20" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="#F2A93B"/></svg><b>A2 <i>Chem</i></b></div></div>
+    <div class="lbox violet"><div class="lock"><svg viewBox="0 0 100 100" style="color:#fff"><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="50" cy="50" r="5" fill="#F2A93B"/></svg><b>A2 <i>Chem</i></b></div></div>
+    <div class="lbox mono-mark"><svg viewBox="0 0 100 100" style="color:var(--ink)"><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Clear space</h3><p>Keep the width of the inner drop ×4 (the "x" unit = one-quarter of the tile) free on every side.</p><div class="clear" style="margin-top:10px"><div class="lock"><svg viewBox="0 0 100 100" style="width:40px;height:40px"><rect width="100" height="100" rx="22" fill="var(--brand)"/><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="var(--brand-ink)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="var(--brand-ink)" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="var(--endpoint)"/></svg><b style="font-size:24px">A2 <i>Chem</i></b></div></div></div>
+    <div class="card"><h3>Sizes</h3><p>Tile: 24 px minimum on screen, 16 px favicon (use the tile, not the lockup). Lockup: 96 px wide minimum. Files: <span class="mono">brand/logo-mark.svg</span>, <span class="mono">logo-mark-mono.svg</span>, PNG icons in <span class="mono">docs/icons/</span>.</p></div>
+  </div>
+</section>
+
+<section id="colour">
+  <h2><small>03 · Colour</small>Palette</h2>
+  <p class="lead">Every text colour passes WCAG AA (4.5:1) on both paper and white, in light and dark. The amber end-point drop is a mark detail, never text.</p>
+  <div class="grid g3" id="sw"></div>
+</section>
+
+<section id="type">
+  <h2><small>04 · Type</small>Fraunces, Plex Sans, Plex Mono</h2>
+  <p class="lead">A soft serif for headings gives textbook warmth; Plex Sans is the reading voice; Plex Mono carries labels, numbers and anything that behaves like data. Maximum two display weights. All fonts are self-hosted (SIL Open Font License).</p>
+  <div class="spec"><div class="k">H1 · Fraunces 650</div><div style="font-family:var(--f-display);font-weight:650;font-size:46px;line-height:1.05;letter-spacing:-.025em">Entropy and Gibbs energy</div></div>
+  <div class="spec"><div class="k">H2 · Fraunces 600</div><div style="font-family:var(--f-display);font-weight:600;font-size:24px;letter-spacing:-.015em">Born–Haber cycles</div></div>
+  <div class="spec"><div class="k">Body · Plex Sans 400</div><div>The <b>standard enthalpy change of formation</b> is the enthalpy change when one mole of a compound is formed from its elements in their standard states.</div></div>
+  <div class="spec"><div class="k">Label · Plex Mono 500</div><div class="mono" style="text-transform:uppercase;letter-spacing:.09em;color:var(--muted)">Organic · Coursebook ch 25 · Syllabus 29.1</div></div>
+  <div class="spec"><div class="k">Data · Plex Mono 400</div><div class="mono">ΔG = ΔH − TΔS &nbsp; Kc = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ</div></div>
+  <div class="spec"><div class="k">Scale</div><div class="mono">App 16 / 14.5 / 13 / 11.5 · Display 24 / 34 / 46 · Cards @1080: 112 / 44 / 30</div></div>
+</section>
+
+<section id="ui">
+  <h2><small>05 · Components</small>The pieces the app is built from</h2>
+  <p class="lead">Radius 8 / 12 / 18. Cards get a hairline border plus a soft shadow; the top stripe takes the topic colour.</p>
+  <div class="grid g2">
+    <div class="card" style="border-top:3px solid var(--org)"><h3>Note card (Organic)</h3>
+      <div class="call lens"><b class="t">Physics lens</b>Think of δ+ carbon as a small positive charge pulling electron pairs towards it.</div>
+      <div class="call trap"><b class="t">Exam trap</b>A curly arrow starts at a lone pair or a bond, never at an atom.</div>
+      <div class="call key"><b class="t">Must know</b>Nucleophile: electron-pair donor.</div></div>
+    <div class="card"><h3>Buttons, chips, progress</h3>
+      <p><button class="btn primary">Show worked answer</button> <button class="btn">Hint 1 of 3</button></p>
+      <p><span class="chip">Calculation</span> <span class="chip">Ch 23 · Entropy</span> <span class="chip">●●○</span></p>
+      <p class="rate"><button class="g">Got it</button><button class="s">Shaky</button><button class="m">Missed</button></p>
+      <table style="margin-top:8px"><tr><th>Term</th><th>Wording</th></tr><tr><td>Entropy</td><td>number of possible arrangements…</td></tr></table></div>
+  </div>
+</section>
+
+<section id="cards">
+  <h2><small>06 · Templates</small>Share cards</h2>
+  <p class="lead">Four reusable frames for posting a definition, a trap, a chapter milestone or the site preview. Each has one focal point, a topic stripe, the lockup bottom-left, and text that stays legible at phone-thumbnail size. Swap the words and the stripe colour, keep the frame.</p>
+  <div class="cards">
+    <div class="fit"><div class="box" style="--h:1080px"><div class="sc" style="--dom:var(--phys);height:1080px"><div class="stripe"></div><div class="in"><div class="lab">Definition · Physical</div><h4>Entropy, S</h4><p>The number of possible arrangements of the particles and their energy in a system.</p><div class="foot"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="var(--brand)"/><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="var(--brand-ink)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="var(--brand-ink)" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="var(--endpoint)"/></svg>A2 Chem<span>1 : 1 · 1080²</span></div></div></div></div></div>
+    <div class="fit"><div class="box" style="--h:1350px"><div class="sc warn" style="--dom:var(--trap);height:1350px"><div class="stripe"></div><div class="in"><div class="lab">▲ Exam trap · Organic</div><h4>Arrows start at electrons</h4><p>A curly arrow begins at a lone pair or a bond, and points to where the pair ends up.</p><div class="foot"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="var(--brand)"/><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="var(--brand-ink)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="var(--brand-ink)" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="var(--endpoint)"/></svg>A2 Chem<span>4 : 5 · 1080×1350</span></div></div></div></div></div>
+    <div class="fit"><div class="box" style="--h:1350px"><div class="sc" style="--dom:var(--org);height:1350px"><div class="stripe"></div><div class="in"><div class="lab">Chapter done · Organic</div><h4>Benzene: 12 / 12</h4><p>Electrophilic substitution, phenol and the directing effects, all marked “Got it”.</p><div class="foot"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="var(--brand)"/><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="var(--brand-ink)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="var(--brand-ink)" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="var(--endpoint)"/></svg>A2 Chem<span>milestone · 4 : 5</span></div></div></div></div></div>
+    <div class="fit wide"><div class="box" style="--h:630px"><div class="sc og" id="og" style="--dom:var(--brand);height:630px;width:1200px"><div class="in" style="height:100%"><div style="flex:1"><div class="lab">Cambridge 9701 · A2</div><h4>A2 Chemistry Companion</h4><p>Notes, drills and exam-style practice. Works offline.</p></div><svg viewBox="0 0 100 100" style="width:240px;height:240px;flex:none"><rect width="100" height="100" rx="22" fill="var(--brand)"/><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="var(--brand-ink)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="var(--brand-ink)" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="var(--endpoint)"/></svg></div><div style="position:absolute;left:0;right:0;bottom:0;height:22px;display:flex"><i style="flex:1;background:var(--phys)"></i><i style="flex:1;background:var(--inorg)"></i><i style="flex:1;background:var(--org)"></i><i style="flex:1;background:var(--anal)"></i><i style="flex:1;background:var(--prac)"></i></div></div></div></div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2><small>07 · Rules</small>Keep it consistent</h2>
+  <div class="grid g2">
+    <div class="card do"><h3>Do</h3><ul class="rules"><li>One focal point per screen or card.</li><li>Violet for actions, links and "you are here"; topic colours for topics only.</li><li>Mono for labels, numbers and chemistry data.</li><li>Check text at phone size; if it does not read, it does not ship.</li><li>Tables, numbered steps and diagrams before paragraphs.</li><li>Use mark-scheme wording in notes and definitions.</li></ul></div>
+    <div class="card dont"><h3>Don't</h3><ul class="rules"><li>Use the amber drop as text or a button colour.</li><li>Mix topic colours in one card stripe.</li><li>Put text on a topic colour unless contrast is checked.</li><li>Add a third typeface or a fourth heading size.</li><li>Stretch, outline or recolour the logo outside the four versions above.</li><li>Use colour alone to mean "wrong" or "right"; pair it with a label.</li></ul></div>
+  </div>
+  <p style="margin-top:20px" class="lead">Honest ceiling: this kit gets a first draft roughly 80% on-brand. A human eye should finish anything that is going to be shared widely. Written spec: <span class="mono">BRANDKIT.md</span>.</p>
+</section>
+</main>
+<footer><div class="wrap">A2 Chem brand kit v1 · tokens live in <span class="mono">brand/tokens.css</span> · <a href="./">Open the app</a></div></footer>
+<script>
+document.getElementById("th").onclick=function(){var r=document.documentElement,d=getComputedStyle(r).colorScheme==="dark"||r.dataset.theme==="dark";r.dataset.theme=d?"light":"dark";render()};
+function lum(h){var c=h.match(/\w\w/g).map(function(x){x=parseInt(x,16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function hex(c){var m=c.match(/\d+/g).map(Number);return m.slice(0,3).map(function(n){return("0"+n.toString(16)).slice(-2)}).join("")}
+function cr(a,b){var x=lum(a),y=lum(b);if(x<y){var t=x;x=y;y=t}return((x+.05)/(y+.05)).toFixed(1)}
+var ROLES=[["--brand","Permanganate","Brand · actions, links, active"],["--ink","Aubergine ink","Text"],["--muted","Muted ink","Secondary text"],["--paper","Filter paper","Page background"],["--surface","Surface","Cards"],["--sunk","Sunk","Tables, code, wells"],
+["--phys","Copper(II) blue","Physical"],["--inorg","Dichromate orange","Inorganic"],["--org","Nickel green","Organic"],["--anal","Cobalt aqua","Analysis · Lens"],["--prac","Graphite","Practical"],["--trap","Phenolphthalein","Exam trap"],["--got","Got it","Status"],["--shaky","Shaky","Status"],["--miss","Missed","Status"],["--endpoint","End-point amber","Mark detail only"]];
+function render(){var cs=getComputedStyle(document.documentElement);var paper=hex(cs.getPropertyValue("--paper").trim().length?toRgb(cs.getPropertyValue("--paper")):"");var h="";
+ROLES.forEach(function(r){var v=cs.getPropertyValue(r[0]).trim();var rgb=toRgb(v);var hx=hex(rgb);var onc=lum(hx)>.4?"#1B1633":"#fff";var txt=r[0]!=="--endpoint"&&["--paper","--surface","--sunk"].indexOf(r[0])<0?'<span class="ratio">'+cr(hx,paper)+':1</span>':"";
+h+='<div class="sw"><div class="c" style="background:'+v+';color:'+onc+'">'+v.toUpperCase()+'</div><div class="t"><b>'+r[1]+txt+'</b><span>'+r[0]+" · "+r[2]+'</span></div></div>'});document.getElementById("sw").innerHTML=h}
+function toRgb(v){var d=document.createElement("i");d.style.color=v;document.body.appendChild(d);var c=getComputedStyle(d).color;d.remove();return c}
+render();
+</script>
+</body>
+</html>
