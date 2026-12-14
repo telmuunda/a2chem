@@ -5,11 +5,12 @@
 /*@CSS*/
 </style>
 
+<button class="skip" id="skipBtn" type="button">Skip to content</button>
 <div class="topbar"><button class="btn" id="menuBtn" aria-label="Open chapter list">Chapters</button><b><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="var(--brand)"/><path d="M77.7 34V66L50 82 22.3 66V34L50 18Z" fill="none" stroke="var(--brand-ink)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="16.6" fill="none" stroke="var(--brand-ink)" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="var(--endpoint)"/></svg>A2 <i style="font-style:normal;color:var(--brand)">Chem</i></b></div>
 <div class="scrim" id="scrim"></div>
 <div class="app">
   <nav class="rail" id="rail" aria-label="Chapters"></nav>
-  <main><div class="col" id="view"></div></main>
+  <main><div class="col" id="view" tabindex="-1"></div></main>
 </div>
 
 <!--DATA-->
@@ -131,10 +132,10 @@ function viewHome(){
   <div class="cta">${(()=>{const lc=chById(S.last),sc=lc||D.chapters[0];return `<a class="btn primary lg" href="#${sc.id}">${lc?"Continue":"Start"}: Ch ${sc.book} · ${esc(sc.title)}</a>`+(q?`<a class="btn lg" href="#review">Review queue · ${q}</a>`:"")+`<a class="btn lg" href="#map">Reaction map</a>`;})()}</div>
   <div class="spectrum" aria-hidden="true">${gc.map(([g,k,n])=>`<i style="flex:${n};background:var(--${k})"></i>`).join("")}</div>
   <div class="legend">${gc.map(([g,k,n])=>`<span><span class="dot" style="background:var(--${k})"></span>${g} · ${n}</span>`).join("")}</div></div>
-  <div class="target">
+  <div class="target${got||q?"":" solo"}">
     <div class="tcell"><div class="v">130<span style="font-size:16px;color:var(--muted)"> marks</span></div><div class="l">Paper 4 (100) + Paper 5 (30) make up the A2 total</div></div>
-    <div class="tcell"><div class="v">${got}<span style="font-size:16px;color:var(--muted)">/${all.length}</span></div><div class="l">Problems marked “Got it”</div></div>
-    <div class="tcell"><div class="v">${q}</div><div class="l">Problems waiting in your <a href="#review">review queue</a></div></div>
+    ${got||q?`<div class="tcell"><div class="v">${got}<span style="font-size:16px;color:var(--muted)">/${all.length}</span></div><div class="l">Problems marked “Got it”</div></div>
+    <div class="tcell"><div class="v">${q}</div><div class="l">Problems waiting in your <a href="#review">review queue</a></div></div>`:""}
   </div>
   <section class="note"><h2>How to use this</h2>
   <ol class="steps">
@@ -162,7 +163,7 @@ function viewChapter(c,tab){
   const st=stats(c); const ex=exOf(c);
   let h=`<div class="eyebrow"><span class="dot" style="background:var(--${gcls(c.group)})"></span><span class="dom">${c.group}</span><span>Coursebook ch ${c.book}</span><span>Syllabus ${esc(c.syl)}</span></div>
   <h1>${esc(c.title)}</h1><p class="lede">${c.blurb}</p>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="" aria-selected="${tab==="notes"}">Notes</button><button class="tab" role="tab" data-tab="-practice" aria-selected="${tab==="practice"}">Exam-style · ${ex.length}</button><button class="tab" role="tab" data-tab="-drills" aria-selected="${tab==="drills"}">Quick drills · ${c.problems.length}</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="" aria-selected="${tab==="notes"}">Notes</button><button class="tab" role="tab" data-tab="-practice" aria-selected="${tab==="practice"}"><span class="lg">Exam-style</span><span class="sm">Exam</span> · ${ex.length}</button><button class="tab" role="tab" data-tab="-drills" aria-selected="${tab==="drills"}"><span class="lg">Quick drills</span><span class="sm">Drills</span> · ${c.problems.length}</button></div>
   <div id="pane"></div>`;
   $("#view").innerHTML=h;
   $("#view").querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{location.hash=c.id+b.dataset.tab;}));
@@ -324,13 +325,24 @@ function currentRoute(){
 }
 function route(){
   const {r,tab}=currentRoute();
+  const newPage=r!==lastR; const first=lastR===null; lastR=r;
   rail(r);
   $("#view").style.removeProperty("--dom");
   if(chById(r)){S.last=r;save();}
   if(r==="home") viewHome(); else if(r==="map") viewMap(); else if(r==="synoptic") viewSynoptic(); else if(r==="wording") viewWording(); else if(r==="definitions") viewDefs(); else if(r==="review"||r==="mixed") viewList(r); else viewChapter(chById(r),tab);
   $("#rail").classList.remove("open"); $("#scrim").classList.remove("on");
   window.scrollTo(0,0);
+  const h1=$("#view h1");
+  document.title=(r==="home"||!h1)?"A2 Chemistry Companion":h1.textContent.trim()+" · A2 Chem";
+  if(newPage&&!first&&h1){h1.tabIndex=-1;h1.focus({preventScroll:true});}
 }
+let lastR=null;
+$("#skipBtn").addEventListener("click",()=>{const t=$("#view h1")||$("#view");t.tabIndex=-1;t.focus();});
+function syncRecall(){
+  document.querySelectorAll("#view [data-rc]").forEach(e=>{e.removeAttribute("aria-hidden");e.removeAttribute("data-rc");});
+  document.querySelectorAll("#view .hide .rc span, #view .wtest .ww span, #view .drecall .dd>span").forEach(e=>{if(!e.closest(".show")){e.setAttribute("aria-hidden","true");e.setAttribute("data-rc","1");}});
+}
+new MutationObserver(syncRecall).observe($("#view"),{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
 $("#menuBtn").addEventListener("click",()=>{$("#rail").classList.add("open");$("#scrim").classList.add("on");});
 $("#scrim").addEventListener("click",()=>{$("#rail").classList.remove("open");$("#scrim").classList.remove("on");});
 document.addEventListener("keydown",e=>{

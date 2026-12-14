@@ -4,3 +4,4 @@ __pycache__/
 *.zip
 # private study notes / handoff (contains personal details) – keep out of the public repo
 HANDOFF.md
+preview/
