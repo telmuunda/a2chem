@@ -65,6 +65,7 @@ shutil.copytree(root / "src/pwa", docs, ignore=shutil.ignore_patterns("sw.js"))
 shutil.copytree(root / "src/fonts", docs / "fonts", ignore=shutil.ignore_patterns("fonts.css"))
 (docs / "brand.html").write_text(inline((root / "brand/brand.html").read_text()))
 (docs / "index.html").write_text(html)
+(docs / "a2chem-brand.css").write_text(fonts + "\n" + tokens + "\n" + (root / "brand/brand-base.css").read_text())
 (docs / ".nojekyll").write_text("")
 version = hashlib.sha1(html.encode()).hexdigest()[:10]
 core = ["./", "index.html", "brand.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg"] + sorted("fonts/" + f.name for f in (docs / "fonts").glob("*.woff2"))

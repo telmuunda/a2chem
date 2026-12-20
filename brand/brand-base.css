@@ -1,0 +1,38 @@
+/* A2 Chem brand stylesheet — base layer. Needs the tokens above it (build.py bundles both).
+   Usage: <link rel="stylesheet" href="a2chem-brand.css"> next to a fonts/ folder, then use the classes below.
+   Rules from BRANDKIT.md: violet = actions and "you are here"; topic colours for topics only;
+   body text >= 14.5px; touch targets >= 44px; never colour alone for right/wrong. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--brand);color:var(--brand-ink)}
+a{color:var(--brand);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+/* type */
+h1,.h1{font-family:var(--f-display);font-weight:650;font-size:clamp(30px,4.6vw,46px);line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2,.h2{font-family:var(--f-display);font-weight:600;font-size:24px;line-height:1.18;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h3,.h3{font-size:16px;font-weight:600;margin:14px 0 4px}
+.lede{color:var(--muted);font-size:17.5px;line-height:1.55;max-width:62ch;margin:0}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:13px}
+/* topic colour: set data-topic on any element, then use var(--dom) */
+[data-topic="phys"]{--dom:var(--phys)}[data-topic="inorg"]{--dom:var(--inorg)}[data-topic="org"]{--dom:var(--org)}
+[data-topic="anal"]{--dom:var(--anal)}[data-topic="prac"]{--dom:var(--prac)}[data-topic="trap"]{--dom:var(--trap)}
+/* card: hairline border + soft shadow + topic-colour top stripe */
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--dom,var(--brand));border-radius:var(--r-md);box-shadow:var(--shadow-1);padding:20px 22px}
+/* buttons */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:500 14px var(--f-body);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+@media (hover:hover){.btn:hover{border-color:var(--brand);background:var(--brand-soft)}}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+@media (hover:hover){.btn.primary:hover{background:var(--brand);filter:brightness(1.1)}}
+/* chips and status (status always carries a word, never colour alone) */
+.chip{display:inline-block;font-family:var(--f-mono);font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:3px 11px;border-radius:99px;border:1px solid currentColor}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.got{color:var(--got);background:var(--got-soft)}.status.shaky{color:var(--shaky);background:var(--shaky-soft)}.status.miss{color:var(--miss);background:var(--miss-soft)}
+/* callouts */
+.callout{border-radius:var(--r-sm);padding:12px 16px;font-size:14.5px;border-left:4px solid var(--dom,var(--brand));background:var(--key-soft)}
+.callout>b{display:block;font:500 12px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dom,var(--brand));margin-bottom:3px}
+.callout.trap{--dom:var(--trap);background:var(--trap-soft)}
+.callout.lens{--dom:var(--lens);background:var(--lens-soft)}
+/* topic spectrum strip */
+.spectrum{display:flex;height:6px;border-radius:99px;overflow:hidden;gap:2px}.spectrum>i{display:block;height:100%}

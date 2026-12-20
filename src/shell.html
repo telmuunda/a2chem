@@ -128,7 +128,7 @@ function viewHome(){
   const gc=GROUPS.map(([g,k])=>[g,k,D.chapters.filter(c=>c.group===g).length]).filter(x=>x[2]);
   let h=`<div class="hero"><div class="eyebrow"><span>Cambridge 9701 · A Level Chemistry · A2</span></div>
   <h1>A2 chemistry, one chapter at a time</h1>
-  <p class="lede">Notes for every A2 chapter of the Ryan &amp; Norris coursebook (chapters 19–30 and Practical skills 2), mapped to the 2025–2027 syllabus. Each chapter has quick drills for first learning and structured exam-style questions at Paper 4 / Paper 5 standard, with mark-scheme wording throughout.</p>
+  <p class="lede">Notes, quick drills and exam-style questions for every A2 chapter, mapped to the 2025–2027 syllabus.</p>
   <div class="cta">${(()=>{const lc=chById(S.last),sc=lc||D.chapters[0];return `<a class="btn primary lg" href="#${sc.id}">${lc?"Continue":"Start"}: Ch ${sc.book} · ${esc(sc.title)}</a>`+(q?`<a class="btn lg" href="#review">Review queue · ${q}</a>`:"")+`<a class="btn lg" href="#map">Reaction map</a>`;})()}</div>
   <div class="spectrum" aria-hidden="true">${gc.map(([g,k,n])=>`<i style="flex:${n};background:var(--${k})"></i>`).join("")}</div>
   <div class="legend">${gc.map(([g,k,n])=>`<span><span class="dot" style="background:var(--${k})"></span>${g} · ${n}</span>`).join("")}</div></div>
@@ -137,14 +137,14 @@ function viewHome(){
     ${got||q?`<div class="tcell"><div class="v">${got}<span style="font-size:16px;color:var(--muted)">/${all.length}</span></div><div class="l">Problems marked “Got it”</div></div>
     <div class="tcell"><div class="v">${q}</div><div class="l">Problems waiting in your <a href="#review">review queue</a></div></div>`:""}
   </div>
-  <section class="note"><h2>How to use this</h2>
+  <section class="note"><details class="howto"${S.last?"":" open"}><summary><h2>How to use this</h2></summary>
   <ol class="steps">
    <li>Read a chapter’s notes once (15–25 min). The <b>Physics lens</b> boxes link the idea to physics you may already know; the <b>Exam trap</b> boxes are taken from examiner reports.</li>
    <li>Close the notes and do the <b>quick drills</b>. Use hints one at a time; open the worked answer only after a real attempt.</li>
    <li>When the drills feel easy, do the chapter’s <b>exam-style questions</b> under timed conditions (about 1.2 minutes per mark), then mark each part against its mark scheme. After finishing several chapters, try the <a href="#synoptic">synoptic questions</a>.</li>
    <li>Mark each problem <b>Got it</b>, <b>Shaky</b> or <b>Missed</b>. Shaky and missed problems collect in the review queue. Redo them about a week later.</li>
    <li>Once a few chapters are done, spend one session a week on <a href="#mixed">mixed practice</a>, use the <a href="#map">reaction map</a> in flashcard mode until organic reagents come back instantly, and test yourself on the <a href="#wording">mark-scheme wording</a> before each test.</li>
-  </ol></section>
+  </ol></details></section>
   <section class="col" style="gap:10px"><h2>Suggested study order</h2>
   <ul class="path">
    <li><b>Stage 1</b><span><a href="#chP2">Practical skills 2</a> (Paper 5 is the cheapest marks) and a baseline Paper 4.</span></li>
