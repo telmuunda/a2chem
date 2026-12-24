@@ -1,0 +1,101 @@
+/* self-hosted fonts, SIL Open Font License 1.1: Sofia Sans, Sofia Sans Extra Condensed, Noto Sans Math (subset). Built by tools/make_fonts.py */
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/sofia-sans-400-700.woff2) format('woff2');unicode-range:U+2070,U+2074,U+2075,U+2076,U+2077,U+2078,U+2079,U+2080,U+2081,U+2082,U+2083,U+2084,U+2085,U+2086,U+2087,U+2088,U+2089,U+0020-007E,U+00A0-017F,U+0370-03CF,U+2010-2027,U+2030,U+2039-203A,U+20AC,U+2190-2194,U+2206,U+2211-2212,U+221A,U+221E,U+2248,U+2260,U+2264-2265,U+25CA-25CF,U+2460-2463;}
+@font-face{font-family:'Sofia Sans';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/sofia-sans-italic-400.woff2) format('woff2');unicode-range:U+2070,U+2074,U+2075,U+2076,U+2077,U+2078,U+2079,U+2080,U+2081,U+2082,U+2083,U+2084,U+2085,U+2086,U+2087,U+2088,U+2089,U+0020-007E,U+00A0-017F,U+0370-03CF,U+2010-2027,U+2030,U+2039-203A,U+20AC,U+2190-2194,U+2206,U+2211-2212,U+221A,U+221E,U+2248,U+2260,U+2264-2265,U+25CA-25CF,U+2460-2463;}
+@font-face{font-family:'Sofia Sans XC';font-style:normal;font-weight:600 900;font-display:swap;src:url(fonts/sofia-sans-xc-600-900.woff2) format('woff2');unicode-range:U+2070,U+2074,U+2075,U+2076,U+2077,U+2078,U+2079,U+2080,U+2081,U+2082,U+2083,U+2084,U+2085,U+2086,U+2087,U+2088,U+2089,U+0020-007E,U+00A0-017F,U+0370-03CF,U+2010-2027,U+2030,U+2039-203A,U+20AC,U+2190-2194,U+2206,U+2211-2212,U+221A,U+221E,U+2248,U+2260,U+2264-2265,U+25CA-25CF,U+2460-2463;}
+@font-face{font-family:'A2 Symbols';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/a2chem-charges.woff2) format('woff2');unicode-range:U+207A,U+207B,U+208A,U+208B,U+2099;}
+@font-face{font-family:'A2 Symbols';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/a2chem-math.woff2) format('woff2');unicode-range:U+2032,U+21C4,U+21CC,U+221B,U+221D,U+2261,U+226A,U+226B,U+2296,U+29B5;}
+
+/* A2 Chem brand tokens: the single source of truth. build.py inlines this into the app, the brand page and docs/a2chem-brand.css.
+   Concept: "Hung from the rail". A black rail holds things; colour is always a solution you could name. */
+:root{
+  /* white tile, black print, glass */
+  --paper:#FFFFFF; --surface:#FFFFFF; --sunk:#EAF1EF; --line:#C3CFCC; --ink:#000000; --muted:#4A5653;
+  --rail:#000000; --rail-ink:#FFFFFF; --glass:#5E6D69;
+  /* action colour: acidified potassium manganate(VII) */
+  --brand:#8A0F5F; --brand-ink:#FFFFFF; --brand-soft:#F8E6F0;
+  /* topic solutions (used for tubes, diagram lines and text) */
+  --phys:#0A5FB4;   /* Physical: copper(II) sulfate */
+  --inorg:#BF420A;  /* Inorganic: potassium dichromate(VI) */
+  --org:#14783F;    /* Organic: nickel(II) */
+  --anal:#0A7382;   /* Analysis: copper(II) edta */
+  --prac:#4B5157;   /* Practical: graphite */
+  /* topic bands: solid blocks that carry white text, same in light and dark */
+  --phys-band:#0A5FB4; --inorg-band:#BF420A; --org-band:#14783F; --anal-band:#0A7382; --prac-band:#4B5157;
+  /* hazard label: exam traps only */
+  --trap:#A8480A; --trap-bg:#FFD91F; --trap-ink:#000000;
+  /* physics lens: glass tint */
+  --lens:#0A7382; --lens-soft:#DDEBEA;
+  /* status */
+  --got:#14783F; --shaky:#8A5A00; --miss:#BC1F1A; --status-ink:#FFFFFF;
+  --got-soft:#DDF0E3; --shaky-soft:#F7EACB; --miss-soft:#FBE1DE;
+  /* type */
+  --f-body:"A2 Symbols","Sofia Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-display:"A2 Symbols","Sofia Sans XC","Arial Narrow","Roboto Condensed",sans-serif-condensed,sans-serif;
+  /* shape: corners are 4px; only tubes and hanging tabs are round, and only at the bottom */
+  --r:4px; --r-hang:0 0 18px 18px;
+  --head:54px;
+  color-scheme:light;
+}
+/* dark = amber bottle, the brown glass that light-sensitive reagents are kept in */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#24150B; --surface:#2F1D11; --sunk:#3A2617; --line:#614733; --ink:#F9EEE1; --muted:#D3BCA5; --glass:#B79C83;
+  --brand:#F3A3D0; --brand-ink:#24150B; --brand-soft:#4A2238;
+  --phys:#86BCFF; --inorg:#FF9D66; --org:#74D69A; --anal:#6BD0DC; --prac:#C4C0BA;
+  --trap:#FFD91F; --trap-bg:#5A4300; --trap-ink:#FFF3C4; --lens:#6BD0DC; --lens-soft:#1D3835;
+  --got:#74D69A; --shaky:#F0C25C; --miss:#FF9A8E; --status-ink:#24150B; --got-soft:#20391F; --shaky-soft:#4A3510; --miss-soft:#54231B;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#24150B; --surface:#2F1D11; --sunk:#3A2617; --line:#614733; --ink:#F9EEE1; --muted:#D3BCA5; --glass:#B79C83;
+  --brand:#F3A3D0; --brand-ink:#24150B; --brand-soft:#4A2238;
+  --phys:#86BCFF; --inorg:#FF9D66; --org:#74D69A; --anal:#6BD0DC; --prac:#C4C0BA;
+  --trap:#FFD91F; --trap-bg:#5A4300; --trap-ink:#FFF3C4; --lens:#6BD0DC; --lens-soft:#1D3835;
+  --got:#74D69A; --shaky:#F0C25C; --miss:#FF9A8E; --status-ink:#24150B; --got-soft:#20391F; --shaky-soft:#4A3510; --miss-soft:#54231B;
+  color-scheme:dark}
+
+/* A2 Chem brand stylesheet, base layer. build.py joins fonts + brand/tokens.css + this file into docs/a2chem-brand.css.
+   Use: <link rel="stylesheet" href="a2chem-brand.css"> with the fonts/ folder beside it. Rules are in BRANDKIT.md. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--brand);color:var(--brand-ink)}
+a{color:var(--brand);text-underline-offset:.18em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+/* type */
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-weight:850;font-size:clamp(2.75rem,1.6rem + 4.6vw,5.25rem);line-height:.92}
+h2{font-weight:800;font-size:1.75rem;line-height:1.05}
+h3{font-size:1.0625rem;font-weight:700;margin:18px 0 4px}
+.lede{font-size:1.1875rem;line-height:1.45;max-width:58ch;margin:0}
+.small{font-size:.9375rem;color:var(--muted)}
+/* topic colour: --c for tubes, text and lines; --band for blocks that carry white text */
+[data-topic="phys"]{--c:var(--phys);--band:var(--phys-band)}
+[data-topic="inorg"]{--c:var(--inorg);--band:var(--inorg-band)}
+[data-topic="org"]{--c:var(--org);--band:var(--org-band)}
+[data-topic="anal"]{--c:var(--anal);--band:var(--anal-band)}
+[data-topic="prac"]{--c:var(--prac);--band:var(--prac-band)}
+/* rail, and things that hang from it */
+.rail{background:var(--rail);color:var(--rail-ink)}
+.hang{display:inline-flex;align-items:center;min-height:46px;padding:6px 20px;background:var(--band,var(--brand));color:#fff;border-radius:var(--r-hang);font-weight:600}
+.band{background:var(--band);color:#fff;padding-block:36px 40px}
+/* tube: set --g (0 to 1, done) and --rr (0 to 1, to redo). Always put the numbers in text as well. */
+.tube-glass{--res:24px;--g:0;--rr:0;display:block;width:48px;height:212px;border:2px solid var(--glass);border-top:0;border-radius:0 0 24px 24px;position:relative;overflow:hidden;background:var(--paper)}
+.tube-glass::before,.tube-glass::after{content:"";position:absolute;left:0;right:0;bottom:0;-webkit-mask:radial-gradient(ellipse 54% 6px at 50% 0,transparent 97%,#000);mask:radial-gradient(ellipse 54% 6px at 50% 0,transparent 97%,#000)}
+.tube-glass::before{height:calc(var(--res) + (var(--g) + var(--rr))*(100% - var(--res) - 14px));background:color-mix(in srgb,var(--c,var(--brand)) 38%,var(--paper))}
+.tube-glass::after{height:calc(var(--res) + var(--g)*(100% - var(--res) - 14px));background:var(--c,var(--brand))}
+/* controls */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:var(--r);padding:7px 16px;font:600 1rem/1.2 var(--f-body);text-decoration:none;cursor:pointer}
+@media (hover:hover){.btn:hover{background:var(--ink);color:var(--paper)}}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+@media (hover:hover){.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}}
+/* status: the little tube reads full, half or empty, so colour is never the only signal */
+.status{display:inline-flex;align-items:center;gap:9px;color:var(--c);font-weight:600}
+.status::before{content:"";width:9px;height:20px;border:2px solid currentColor;border-top:0;border-radius:0 0 6px 6px;background:linear-gradient(to top,currentColor var(--f),transparent var(--f))}
+.status.got{--c:var(--got);--f:86%}.status.shaky{--c:var(--shaky);--f:46%}.status.miss{--c:var(--miss);--f:0%}
+/* callouts */
+.call{border-radius:var(--r);padding:14px 18px 16px;margin:18px 0;max-width:72ch}
+.call>b:first-child{display:block;font:800 1.375rem/1.1 var(--f-display);margin-bottom:4px}
+.call.trap{background:var(--trap-bg);color:var(--trap-ink)}.call.lens{background:var(--lens-soft)}.call.key{background:var(--brand-soft)}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:9px 16px 9px 0;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
