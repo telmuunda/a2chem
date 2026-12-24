@@ -1,5 +1,7 @@
 # A2 Chem — UI review (for Claude Code)
 
+> Superseded: this reviewed the version 1 design. The site has since been redesigned; see `BRANDKIT.md`.
+
 Rendered at 375 / 768 / 1440 px, light and dark; clicked into Ch 19. Not tested: keyboard focus, largest text size, Drills / Exam / Reaction map / Review queue screens.
 
 **Purpose:** study companion for Cambridge 9701 A2 Chemistry, phone-first. Main task: start/continue the next chapter and finish its drills.

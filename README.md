@@ -27,8 +27,8 @@ python3 -m http.server 8000 -d docs     # then open http://localhost:8000
 ```
 src/shell.html     app markup + JS (routing, rendering, progress)
 src/app.css        app styles (uses the brand tokens)
-src/fonts/         self-hosted fonts (Fraunces, IBM Plex Sans/Mono, SIL OFL)
-brand/             brand kit: tokens.css (colours, type, radii), logos, brand.html
+src/fonts/         self-hosted fonts (Sofia Sans, Noto Sans Math subset, SIL OFL)
+brand/             brand kit: tokens.css (colours, type), brand-base.css, logos, brand.html
 src/pwa/           manifest, service worker template, icons
 data/chNN.js       chapter notes + drills      (A2.chapters.push({...}))
 data/exNN.js       exam-style questions
