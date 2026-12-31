@@ -14,7 +14,7 @@ h = h.replace("viewport-fit=cover", "")
 h = h.replace('content="width=device-width, initial-scale=1, "', 'content="width=device-width, initial-scale=1"')
 h = re.sub(r'<script>\nif \("serviceWorker".*?</script>\n', "", h, flags=re.S)
 h = h.replace(' <a href="brand.html">Brand kit</a>', "")
-h = h.replace("<title>A2 Chemistry Companion</title>", '<title>A2 Chemistry Companion</title>\n<meta name="claude:search" content="A revision app for Cambridge A Level Chemistry (9701) A2. Chapter notes with diagrams and worked examples, quick drills, exam-style questions with mark schemes, a reaction map, definitions and mark-scheme wording. Cream paper look with a violet brand colour; also called a chemistry study companion or flashcard and question bank.">',1)
+h = h.replace("<title>A2 Chemistry Companion</title>", '<title>A2 Chemistry Companion</title>\n<meta name="claude:search" content="A revision app for Cambridge A Level Chemistry (9701) A2. Chapter notes with diagrams and worked examples, quick drills, exam-style questions with mark schemes, a reaction map, definitions and mark-scheme wording. Home page is a rack of test tubes that fill with progress; also called a chemistry study companion or flashcard and question bank.">',1)
 assert "serviceWorker" not in h and "manifest" not in h and "fonts/" not in h
 out = root / "preview"; out.mkdir(exist_ok=True)
 (out / "index.html").write_text(h)

@@ -1,7 +1,7 @@
-/* Service worker: offline-first app shell. 19634ab329 is replaced by build.py (content hash),
+/* Service worker: offline-first app shell. a621138a87 is replaced by build.py (content hash),
    so each new build gets a fresh cache and old ones are deleted. */
-const CACHE = "a2chem-19634ab329";
-const CORE = ["./", "index.html", "brand.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "fonts/fraunces-latin-ext-wght-normal.woff2", "fonts/fraunces-latin-wght-normal.woff2", "fonts/ibm-plex-mono-latin-400-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2", "fonts/ibm-plex-mono-latin-ext-400-normal.woff2", "fonts/ibm-plex-mono-latin-ext-500-normal.woff2", "fonts/ibm-plex-sans-greek-400-italic.woff2", "fonts/ibm-plex-sans-greek-400-normal.woff2", "fonts/ibm-plex-sans-greek-500-normal.woff2", "fonts/ibm-plex-sans-greek-600-normal.woff2", "fonts/ibm-plex-sans-latin-400-italic.woff2", "fonts/ibm-plex-sans-latin-400-normal.woff2", "fonts/ibm-plex-sans-latin-500-normal.woff2", "fonts/ibm-plex-sans-latin-600-normal.woff2", "fonts/ibm-plex-sans-latin-ext-400-italic.woff2", "fonts/ibm-plex-sans-latin-ext-400-normal.woff2", "fonts/ibm-plex-sans-latin-ext-500-normal.woff2", "fonts/ibm-plex-sans-latin-ext-600-normal.woff2"];
+const CACHE = "a2chem-a621138a87";
+const CORE = ["./", "index.html", "brand.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "fonts/a2chem-charges.woff2", "fonts/a2chem-math.woff2", "fonts/sofia-sans-400-700.woff2", "fonts/sofia-sans-italic-400.woff2", "fonts/sofia-sans-xc-600-900.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
